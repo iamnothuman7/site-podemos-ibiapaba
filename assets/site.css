@@ -411,6 +411,11 @@ body.pagina-inicial .filiacao .filiacao-balao figcaption{display:none}
 body.pagina-inicial .filiacao .filiacao-conteudo{order:2;display:flex;flex-direction:column;align-items:center;width:100%;max-width:100%;min-width:0}
 body.pagina-inicial .filiacao .eyebrow{justify-content:center}
 body.pagina-inicial .filiacao .filiacao-conteudo h2{margin:18px 0 14px}
+/* O glifo itálico do "?" avança além da caixa do texto em gradiente;
+   o padding amplia a área de pintura e a margem negativa preserva
+   exatamente a largura/centralização original do título. */
+body.pagina-inicial .filiacao .filiacao-conteudo h2 .serifa{display:inline-block;
+ padding-inline-end:.18em;margin-inline-end:-.18em;overflow:visible}
 body.pagina-inicial .filiacao .filiacao-conteudo p{margin-inline:auto}
 body.pagina-inicial .filiacao .filiacao-conteudo .btn{margin-top:30px;align-self:center}
 
