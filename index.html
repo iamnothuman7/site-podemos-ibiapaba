@@ -154,7 +154,7 @@ section[id]{scroll-margin-top:96px}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);transition-delay:var(--atraso,0s)}
 .reveal.visivel{opacity:1;transform:none}
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=20261218-4">
+<link rel="stylesheet" href="/assets/site.css?v=20261218-6">
 </head>
 <body class="pagina-inicial">
 <div class="progresso" id="progresso" aria-hidden="true"></div>
@@ -217,7 +217,7 @@ section[id]{scroll-margin-top:96px}
     <div class="container hero-numeros">
       <div class="numero"><b><span data-contador="16">0</span><em>.</em></b><span>Municípios de atuação</span></div>
       <div class="numero"><b><span data-contador="3">0</span><em>.</em></b><span>Projetos em pauta</span></div>
-      <div class="numero"><b><span data-contador="5">0</span><em>.</em></b><span>Notícias publicadas</span></div>
+      <div class="numero"><b><span data-contador="7">0</span><em>.</em></b><span>Notícias publicadas</span></div>
       <p class="hero-credito">Foto: Parque Nacional de Ubajara, Serra da Ibiapaba — Wikimedia Commons</p>
     </div>
   </div>
@@ -443,15 +443,15 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
           <a class="mapa-acao" href="https://filiacao.podemos.org.br/" target="_blank" rel="noopener">Filie-se pelo Podemos nacional <span aria-hidden="true">→</span></a>
         </div>
         <ul class="mapa-cidades" id="mapaCidades" aria-label="Selecionar município no mapa"></ul>
-        <p class="mapa-nota">Limites municipais reais da Serra da Ibiapaba (malha do IBGE). Toque numa cidade para conhecer.</p>
+        <p class="mapa-nota">Os 16 municípios de atuação, com limites reais da malha do IBGE. Toque numa cidade para conhecer.</p>
       </div>
-      <div class="mapa-palco reveal" id="mapaPalco" role="img" aria-label="Mapa 3D ilustrativo dos nove municípios da Serra da Ibiapaba">
+      <div class="mapa-palco reveal" id="mapaPalco" role="img" aria-label="Mapa 3D ilustrativo dos 16 municípios de atuação do Podemos Ibiapaba">
         <div class="mapa-fallback" id="mapaFallback" aria-hidden="true"></div>
       </div>
     </div>
   </div>
   <script src="/assets/three.min.js?v=20261218-2" defer></script>
-  <script src="/assets/mapa-ibiapaba.js?v=20261218-2" defer></script>
+  <script src="/assets/mapa-ibiapaba.js?v=20261218-6" defer></script>
 </section>
 
 
@@ -591,8 +591,30 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
     </div>
     <div class="noticias-grid">
 
-      <a class="noticia destaque reveal" href="/noticias/artigo/o-trabalho-nao-para-conheca-os-projetos-de-lei-do-podemos-que-transformam-vidas/">
-        <div class="capa"><img data-capa="noticia-trabalho" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+      <a class="noticia destaque reveal" href="/noticias/artigo/novo-portal-podemos-ibiapaba-mapa-interativo-e-filiacao-oficial/">
+        <div class="capa"><img data-capa="foto-portal-serra" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <span class="capa-cat">Institucional</span>
+        </div>
+        <div class="noticia-corpo">
+          <p class="noticia-data">18 de Dezembro, 2026</p>
+          <h3>Novo portal do Podemos Ibiapaba no ar, com mapa interativo dos 16 municípios</h3>
+          <span class="noticia-leia">Ler a notícia <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+
+      <a class="noticia reveal" style="--atraso:.08s" href="/noticias/artigo/tres-projetos-em-pauta-e-a-ideia-da-populacao/">
+        <div class="capa"><img data-capa="foto-projetos-campo" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          <span class="capa-cat">Participação</span>
+        </div>
+        <div class="noticia-corpo">
+          <p class="noticia-data">18 de Dezembro, 2026</p>
+          <h3>Três projetos em pauta e um canal aberto: conheça as frentes do Podemos Ibiapaba</h3>
+          <span class="noticia-leia">Ler a notícia <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </a>
+
+      <a class="noticia reveal" style="--atraso:.16s" href="/noticias/artigo/o-trabalho-nao-para-conheca-os-projetos-de-lei-do-podemos-que-transformam-vidas/">
+        <div class="capa"><img data-capa="foto-pl-congresso" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
           <span class="capa-cat">Institucional</span>
         </div>
         <div class="noticia-corpo">
@@ -602,19 +624,8 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
         </div>
       </a>
 
-      <a class="noticia reveal" style="--atraso:.08s" href="/noticias/artigo/reuniao-do-fortib-em-croata/">
-        <div class="capa"><img data-capa="noticia-fortib" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-          <span class="capa-cat">Turismo</span>
-        </div>
-        <div class="noticia-corpo">
-          <p class="noticia-data">17 de Março, 2026</p>
-          <h3>Reunião do FORTIB em Croatá</h3>
-          <span class="noticia-leia">Ler a notícia <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-
-      <a class="noticia reveal" style="--atraso:.16s" href="/noticias/artigo/emendas-parlamentares-5-verdades-que-todo-cidadao-da-ibiapaba-precisa-saber/">
-        <div class="capa"><img data-capa="noticia-placeholder" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+      <a class="noticia reveal" style="--atraso:.08s" href="/noticias/artigo/emendas-parlamentares-5-verdades-que-todo-cidadao-da-ibiapaba-precisa-saber/">
+        <div class="capa"><img data-capa="foto-emendas-congresso" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
           <span class="capa-cat">Políticas Públicas</span>
         </div>
         <div class="noticia-corpo">
@@ -624,8 +635,8 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
         </div>
       </a>
 
-      <a class="noticia reveal" style="--atraso:.08s" href="/noticias/artigo/titulo-a-forca-da-ibiapaba-e-regiao-podemos-consolida-atuacao-em-16-municipios/">
-        <div class="capa"><img data-capa="noticia-placeholder" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+      <a class="noticia reveal" style="--atraso:.16s" href="/noticias/artigo/titulo-a-forca-da-ibiapaba-e-regiao-podemos-consolida-atuacao-em-16-municipios/">
+        <div class="capa"><img data-capa="foto-serra-ibiapaba" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
           <span class="capa-cat">Institucional</span>
         </div>
         <div class="noticia-corpo">
@@ -634,18 +645,6 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
           <span class="noticia-leia">Ler a notícia <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
       </a>
-
-      <a class="noticia reveal" style="--atraso:.16s" href="/noticias/artigo/podemos-ibiapaba-lanca-plataforma-digital-inedita-para-filiacao-em-2026/">
-        <div class="capa"><img data-capa="noticia-placeholder" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-          <span class="capa-cat">Institucional</span>
-        </div>
-        <div class="noticia-corpo">
-          <p class="noticia-data">17 de Março, 2026</p>
-          <h3>Podemos Ibiapaba lança plataforma digital inédita para filiação em 2026</h3>
-          <span class="noticia-leia">Ler a notícia <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </a>
-
     </div>
   </div>
 </section>
@@ -743,7 +742,7 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
         <h4>Onde estamos</h4>
         <span>Serra da Ibiapaba</span>
         <span>Ibiapaba — CE</span>
-        <span>9 municípios, uma só serra</span>
+        <span>16 municípios, uma só serra</span>
       </div>
     </div>
     <div class="rodape-gigante" aria-hidden="true">podemos</div>
@@ -845,6 +844,6 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
   }
 })();
 </script>
-<script src="/assets/capas.js?v=20261218-3" defer></script>
+<script src="/assets/capas.js?v=20261218-6" defer></script>
 </body>
 </html>
