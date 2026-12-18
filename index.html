@@ -163,7 +163,7 @@ section[id]{scroll-margin-top:96px}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);transition-delay:var(--atraso,0s)}
 .reveal.visivel{opacity:1;transform:none}
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=20261218-14">
+<link rel="stylesheet" href="/assets/site.css?v=20261218-15">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="pagina-inicial">
@@ -363,12 +363,8 @@ section[id]{scroll-margin-top:96px}
 .cta-ideia h2{font-size:clamp(2.4rem,5.6vw,4.4rem);font-weight:900;letter-spacing:-.038em;line-height:1.02;color:var(--marinho-2);max-width:16ch;margin:24px auto 18px;text-wrap:balance}
 .cta-ideia h2 .serifa{font-family:var(--serifa);font-style:italic;font-weight:600;color:var(--verde-escuro)}
 .cta-ideia p{color:var(--cinza);max-width:56ch;margin:0 auto;font-size:1.06rem}
-.campo-ideia{display:flex;align-items:center;gap:8px;max-width:680px;margin:42px auto 0;background:#fff;border:1px solid var(--linha);
-  border-radius:999px;padding:8px 8px 8px 28px;box-shadow:0 26px 54px -26px rgba(18,34,47,.35);text-align:left;transition:.3s}
-.campo-ideia:hover{border-color:rgba(18,138,56,.45);transform:translateY(-2px)}
-.campo-ideia>span:not(.btn){flex:1;color:#8aa0b1;font-weight:600;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.campo-ideia .btn{flex-shrink:0;padding:15px 26px}
-@media(max-width:560px){.campo-ideia{border-radius:26px;flex-direction:column;align-items:stretch;padding:20px;gap:16px;text-align:center}.campo-ideia>span:not(.btn){white-space:normal}.campo-ideia .btn{justify-content:center}}
+/* só o botão, centralizado, mesmo padrão do botão de filiação */
+.cta-ideia .btn-ideia{margin-top:34px;padding:18px 36px;font-size:1.02rem;max-width:100%;justify-content:center;text-align:center}
 .filiacao{padding-top:0}
 .filiacao-cartao{position:relative;overflow:hidden;border-radius:32px;background:var(--marinho);color:#fff;
   padding:78px 64px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
@@ -697,11 +693,8 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
     <p class="eyebrow">Ideia da População</p>
     <h2>Você tem uma ideia para a <span class="serifa">sua cidade?</span></h2>
     <p>Quem vive na serra sabe onde o calo aperta. Conta pra gente o que a sua cidade precisa — sua ideia pode virar projeto.</p>
-    <a class="campo-ideia" href="/projetos/enviar-ideia/" aria-label="Enviar uma ideia para a sua cidade">
-      <span>“Na minha cidade, a gente precisa de…”</span>
-      <span class="btn btn-verde">Enviar minha ideia
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    </a>
+    <a class="btn btn-verde btn-ideia" href="/projetos/enviar-ideia/" aria-label="Enviar uma ideia para a sua cidade">Enviar minha ideia
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 

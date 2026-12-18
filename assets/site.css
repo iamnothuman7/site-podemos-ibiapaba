@@ -513,7 +513,7 @@ body.pagina-inicial .filiacao .filiacao-conteudo .btn{margin-top:30px;align-self
  body.pagina-inicial .curso span{font-size:.77rem}
  body.pagina-inicial .cta-ideia h2{font-size:2.12rem;margin:16px auto 12px}
  body.pagina-inicial .cta-ideia p{font-size:.97rem;line-height:1.58}
- body.pagina-inicial .campo-ideia{margin-top:27px}
+ body.pagina-inicial .cta-ideia .btn-ideia{margin-top:27px;padding:16px 30px}
  body.pagina-inicial .filiacao .filiacao-cartao{padding:40px 24px 42px;border-radius:26px}
  body.pagina-inicial .filiacao .filiacao-balao{margin-bottom:24px}
  body.pagina-inicial .filiacao .logo-grande{width:min(224px,64vw)}
@@ -650,4 +650,19 @@ footer .rodape-base .credito-dev a:hover{color:#8fe6ae;border-color:rgba(143,230
  body.pagina-inicial .mapa-cidades button{height:2.64rem;
   transition:background-color .25s,color .25s,border-color .25s,box-shadow .25s}
  body.pagina-inicial .mapa-palco{contain:layout paint}
+}
+
+/* ===== ajustes pedidos 2026-12-18: botão ideia, scrollbar, nav mobile ===== */
+/* sem barra de rolagem lateral visível; a rolagem segue funcionando
+   (roda, toque, teclado) — só o trilho some */
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
+/* enviar ideia: botão centralizado no padrão do botão de filiação */
+.form-acoes{justify-content:center}
+.form-acoes .btn{padding:18px 36px;font-size:1.02rem;max-width:100%;justify-content:center;text-align:center}
+@media(max-width:1020px){
+ /* mobile: sem botão Filiar-se na cápsula do nav — logo + hambúrguer;
+    o filiar continua no menu aberto e nos CTAs da página */
+ .btn-nav-mobile{display:none!important}
+ .nav .nav-inner{justify-content:space-between}
 }
