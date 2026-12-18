@@ -6,10 +6,15 @@
   function aoRolar() {
     var y = window.scrollY || 0;
     if (nav) nav.classList.toggle("rolou", y > 40); nav.classList.toggle("capsula", y > 40);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
     if (progresso) {
-      var max = document.documentElement.scrollHeight - window.innerHeight;
       progresso.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + "%";
     }
+    // desfoque progressivo nas bordas: entra ao rolar, some no fim
+    var faixa = function (v) { return Math.max(0, Math.min(1, v)); };
+    document.body.style.setProperty("--foco-topo", faixa(y / 220).toFixed(3));
+    document.body.style.setProperty("--foco-base",
+      (faixa((y - 80) / 220) * faixa((max - y) / 180)).toFixed(3));
   }
   // indicador da página atual
   var caminho = window.location.pathname;

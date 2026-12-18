@@ -13,7 +13,14 @@
 <meta property="og:title" content="Podemos Ibiapaba — Juntos pela Ibiapaba que queremos">
 <meta property="og:description" content="Transparência, inovação e trabalho sério por cada cidade da Serra da Ibiapaba. Faça parte da mudança.">
 <meta property="og:url" content="https://podemosibiapaba.duckdns.org/">
+<meta property="og:image" content="https://podemosibiapaba.duckdns.org/assets/og-compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Podemos Ibiapaba — A força para mudar a nossa Ibiapaba. 16 municípios, uma só serra.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Podemos Ibiapaba — Juntos pela Ibiapaba que queremos">
+<meta name="twitter:description" content="Transparência, inovação e trabalho sério por cada cidade da Serra da Ibiapaba. Faça parte da mudança.">
+<meta name="twitter:image" content="https://podemosibiapaba.duckdns.org/assets/og-compartilhar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
@@ -154,7 +161,7 @@ section[id]{scroll-margin-top:96px}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);transition-delay:var(--atraso,0s)}
 .reveal.visivel{opacity:1;transform:none}
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=20261218-6">
+<link rel="stylesheet" href="/assets/site.css?v=20261218-7">
 </head>
 <body class="pagina-inicial">
 <div class="progresso" id="progresso" aria-hidden="true"></div>
@@ -783,6 +790,11 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
     nav.classList.toggle("capsula", y > 60);
     var total = document.documentElement.scrollHeight - window.innerHeight;
     barra.style.width = (total > 0 ? (y / total) * 100 : 0) + "%";
+    /* desfoque progressivo nas bordas: entra ao rolar, some no fim */
+    var faixa = function(v){ return Math.max(0, Math.min(1, v)); };
+    document.body.style.setProperty("--foco-topo", faixa(y / 220).toFixed(3));
+    document.body.style.setProperty("--foco-base",
+      (faixa((y - 80) / 220) * faixa((total - y) / 180)).toFixed(3));
   }
   window.addEventListener("scroll", aoRolar, {passive:true}); aoRolar();
 
@@ -845,5 +857,6 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
 })();
 </script>
 <script src="/assets/capas.js?v=20261218-6" defer></script>
+<script src="/assets/transicao.js?v=20261218-7" defer></script>
 </body>
 </html>

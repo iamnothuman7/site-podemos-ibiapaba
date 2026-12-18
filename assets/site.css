@@ -348,3 +348,65 @@ background-image:url("data:image/svg+xml;charset=utf-8,%3C?xml%20version=%221.0%
  .mapa-cidades button{font-size:.8rem;padding:8px 13px}
  .mapa-texto{min-height:0}
 }
+
+/* ===== desfoque progressivo nas bordas (pedido 2026-12-18) =====
+   Faixas fixas no topo e embaixo (estilo iOS): o conteúdo desfoca ao
+   sair/entrar pelas bordas e o centro fica em foco. A intensidade vem
+   da rolagem via --foco-topo/--foco-base (0..1, definidas no JS):
+   desligado na primeira tela, entra suave ao rolar e o de baixo some
+   perto do fim da página para o rodapé ficar legível. Fica abaixo do
+   nav (110) e do menu mobile (105), acima do conteúdo; não captura
+   cliques nem toques. */
+body{--foco-topo:0;--foco-base:0}
+body::before,body::after{content:"";position:fixed;left:0;right:0;z-index:90;
+pointer-events:none;
+backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35)}
+body::before{top:0;height:118px;opacity:var(--foco-topo);
+background:linear-gradient(180deg,rgba(13,28,42,.15),rgba(13,28,42,0) 78%);
+-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.92) 38%,rgba(0,0,0,.55) 68%,transparent 100%);
+mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.92) 38%,rgba(0,0,0,.55) 68%,transparent 100%)}
+body::after{bottom:0;height:104px;opacity:var(--foco-base);
+background:linear-gradient(0deg,rgba(13,28,42,.14),rgba(13,28,42,0) 78%);
+-webkit-mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.92) 38%,rgba(0,0,0,.55) 68%,transparent 100%);
+mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.92) 38%,rgba(0,0,0,.55) 68%,transparent 100%)}
+body.menu-aberto::before,body.menu-aberto::after{opacity:0!important}
+@media(max-width:760px){
+ body::before{height:96px}
+ body::after{height:76px}
+ body::before,body::after{backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3)}
+}
+@media(prefers-reduced-motion:reduce){
+ body::before{opacity:calc(var(--foco-topo)*.4)}
+ body::after{opacity:calc(var(--foco-base)*.4)}
+}
+@media(prefers-reduced-transparency:reduce){
+ body::before,body::after{display:none}
+}
+
+/* ===== transição rápida entre páginas (pedido 2026-12-18) ===== */
+.transicao{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+background:radial-gradient(820px 520px at 82% -10%,rgba(56,200,120,.32),transparent 60%),
+radial-gradient(760px 520px at 8% 112%,rgba(0,152,216,.3),transparent 60%),
+linear-gradient(150deg,#0d1c2a,var(--marinho) 55%,#0d3524);
+opacity:0;pointer-events:none;transition:opacity .18s ease}
+.transicao.ativa{opacity:1;pointer-events:auto}
+.transicao.saindo{transition:opacity .3s ease}
+.transicao.sem-transicao{transition:none}
+.transicao-centro{display:flex;flex-direction:column;align-items:center;gap:16px;
+transform:translateY(8px) scale(.985);transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.transicao.ativa .transicao-centro{transform:none}
+.transicao-icone{width:64px;height:64px;animation:transicao-pulso 1.1s ease-in-out infinite}
+@keyframes transicao-pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.transicao-nome{font-weight:900;font-size:2.1rem;letter-spacing:-.035em;line-height:1;color:#35b6ec;text-align:center}
+.transicao-nome small{display:block;margin-top:7px;font-size:.6rem;font-weight:800;letter-spacing:.52em;color:#8fe6ae}
+.transicao-trilho{width:184px;height:4px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
+.transicao-barra{display:block;height:100%;width:0;border-radius:99px;
+background:linear-gradient(90deg,var(--verde-claro),var(--verde),#35b6ec)}
+.transicao.ativa .transicao-barra{animation:transicao-avanca .55s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes transicao-avanca{from{width:0}to{width:88%}}
+html.transicao-entrada main{animation:transicao-sobe .45s cubic-bezier(.22,1,.36,1)}
+@keyframes transicao-sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .transicao,.transicao-centro{transition:none}
+ .transicao-icone,.transicao.ativa .transicao-barra,html.transicao-entrada main{animation:none}
+}
