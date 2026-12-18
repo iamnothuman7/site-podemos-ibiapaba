@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>Podemos Ibiapaba — Juntos pela Ibiapaba que queremos</title>
 <meta name="description" content="O Podemos Ibiapaba é o movimento de quem acredita na força da nossa gente. Transparência, inovação e trabalho sério por cada cidade da Serra da Ibiapaba, no Ceará.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -153,22 +154,24 @@ section[id]{scroll-margin-top:96px}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);transition-delay:var(--atraso,0s)}
 .reveal.visivel{opacity:1;transform:none}
 </style>
+<link rel="stylesheet" href="/assets/site.css?v=20261218-2">
 </head>
-<body>
+<body class="pagina-inicial">
 <div class="progresso" id="progresso" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <div class="container nav-inner" id="navInner">
     <a class="logo" href="/" aria-label="Podemos Ibiapaba — início">
-      <img src="https://podemosibiapaba.nabio.pro/static/img/logopodemos.png" alt="Podemos Ibiapaba" style="height:58px;width:190px;object-fit:contain;background:rgba(255,255,255,.96);border-radius:16px;padding:2px 8px"></a>
+      <span class="logo-marca" role="img" aria-label="Podemos Ibiapaba"></span></a>
     <nav class="nav-links" aria-label="Navegação principal">
-      <a href="/">Início</a>
+      <a href="/" class="ativo" aria-current="page">Início</a>
       <a href="/noticias/">Notícias</a>
       <a href="/projetos/">Projetos</a>
       <a href="/projetos/enviar-ideia/">Ideia da População</a>
       <a href="/fundacao/">Fundação</a>
       <a class="btn btn-verde btn-nav" href="https://filiacao.podemos.org.br/" target="_blank" rel="noopener">Filiar-se Agora</a>
     </nav>
+    <a class="btn btn-verde btn-nav-mobile" href="https://filiacao.podemos.org.br/" target="_blank" rel="noopener">Filiar-se</a>
     <button class="hamburguer" id="hamburguer" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuMobile">
       <span></span><span></span><span></span>
     </button>
@@ -440,140 +443,15 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
           <a class="mapa-acao" href="https://filiacao.podemos.org.br/" target="_blank" rel="noopener">Filie-se pelo Podemos nacional <span aria-hidden="true">→</span></a>
         </div>
         <ul class="mapa-cidades" id="mapaCidades" aria-label="Selecionar município no mapa"></ul>
-        <p class="mapa-nota">Mapa ilustrativo dos municípios da serra, nas suas posições geográficas aproximadas.</p>
+        <p class="mapa-nota">Limites municipais reais da Serra da Ibiapaba (malha do IBGE). Toque numa cidade para conhecer.</p>
       </div>
       <div class="mapa-palco reveal" id="mapaPalco" role="img" aria-label="Mapa 3D ilustrativo dos nove municípios da Serra da Ibiapaba">
         <div class="mapa-fallback" id="mapaFallback" aria-hidden="true"></div>
       </div>
     </div>
   </div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script>
-  (function(){
-    "use strict";
-    var CIDADES=[
-      {nome:"Viçosa do Ceará",lat:-3.56,lon:-41.09,cor:0x1b4f8a,desc:"No extremo norte da serra, Viçosa do Ceará é uma das cidades mais antigas da região, de casarões históricos, igrejas seculares e tradição na produção de cachaça artesanal. É a porta de entrada da Ibiapaba para quem vem do litoral."},
-      {nome:"Tianguá",lat:-3.73,lon:-40.99,cor:0x1466b8,desc:"Maior centro comercial da Serra da Ibiapaba, Tianguá concentra comércio, serviços e educação para toda a região. Cortada pela BR-222, é referência em saúde, ensino superior e na produção agrícola do planalto."},
-      {nome:"Ubajara",lat:-3.85,lon:-40.92,cor:0x0e86c4,desc:"Ubajara abriga o Parque Nacional de Ubajara, com a famosa gruta, o bondinho sobre o vale e trilhas pela mata da encosta. É o destino de ecoturismo mais conhecido da serra, de clima ameno o ano inteiro."},
-      {nome:"Ibiapina",lat:-3.92,lon:-40.89,cor:0x0a7fae,desc:"No coração do planalto, Ibiapina vive da agricultura familiar e do comércio local, cercada por serras e açudes. A cidade guarda forte tradição religiosa e festas populares que movimentam a região."},
-      {nome:"São Benedito",lat:-4.05,lon:-40.87,cor:0x128a9e,desc:"São Benedito é conhecida nacionalmente pela produção de flores e rosas, cultivadas no clima frio da serra e exportadas para todo o país. A floricultura e a agricultura movem a economia do município."},
-      {nome:"Carnaubal",lat:-4.16,lon:-40.94,cor:0x1a5fa8,desc:"Carnaubal fica no alto da serra, entre nascentes e áreas de mata preservada. A economia gira em torno da agricultura, da pecuária e do comércio que atende as comunidades rurais do entorno."},
-      {nome:"Guaraciaba do Norte",lat:-4.17,lon:-40.75,cor:0x274b9f,desc:"Guaraciaba do Norte é um dos polos agrícolas da Ibiapaba, com produção diversificada e feiras que abastecem a região. A cidade também é referência em educação e serviços para os municípios vizinhos."},
-      {nome:"Croatá",lat:-4.41,lon:-40.91,cor:0x123f7d,desc:"No sul da serra, Croatá se destaca pela produção de café sombreado e pela cultura popular, com banda municipal e orquestra filarmônica reconhecidas na região. É terra de nascentes e de forte vida comunitária."},
-      {nome:"Ipu",lat:-4.32,lon:-40.71,cor:0x0d6e8c,desc:"Ipu é famosa pela Bica do Ipu, queda d'água de mais de 100 metros cercada de lendas, e pelo centro histórico preservado. Fica na descida da serra, ligando o planalto aos sertões do noroeste cearense."}];
-    // peças poligonais ilustrativas (deslocamentos lon/lat ao redor de cada sede)
-    var FORMAS=[
-      [[-.17,.10],[-.05,.16],[.10,.13],[.15,.02],[.08,-.10],[-.08,-.12],[-.18,-.02]],
-      [[-.14,.11],[.02,.15],[.15,.07],[.13,-.07],[.02,-.13],[-.13,-.08],[-.17,.02]],
-      [[-.13,.10],[.03,.13],[.14,.04],[.10,-.09],[-.04,-.12],[-.15,-.04]],
-      [[-.14,.09],[.01,.13],[.14,.05],[.12,-.08],[-.02,-.12],[-.15,-.03]],
-      [[-.15,.10],[.00,.14],[.15,.06],[.13,-.08],[.00,-.13],[-.14,-.06]],
-      [[-.13,.11],[.04,.13],[.14,.03],[.09,-.10],[-.06,-.12],[-.16,-.01]],
-      [[-.15,.09],[.02,.14],[.16,.05],[.13,-.09],[-.03,-.13],[-.16,-.04]],
-      [[-.16,.12],[.01,.16],[.16,.08],[.14,-.08],[.02,-.15],[-.14,-.09],[-.19,.01]],
-      [[-.14,.11],[.03,.14],[.15,.05],[.11,-.09],[-.04,-.13],[-.16,-.03]]];
-    var palco=document.getElementById("mapaPalco"),lista=document.getElementById("mapaCidades");
-    var nomeEl=document.getElementById("mapaNome"),descEl=document.getElementById("mapaDescricao"),troca=document.getElementById("mapaTroca");
-    var reduzido=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function X(lon){return (lon+40.92)*6.4} function Y(lat){return (-lat-3.98)*6.4}
-    var atual=-1,pecas=[],ciclo=null,pausado=false,visivel=false;
-    var botoes=CIDADES.map(function(c,i){
-      var li=document.createElement("li"),b=document.createElement("button");
-      b.type="button";b.textContent=c.nome;b.setAttribute("aria-pressed","false");
-      b.addEventListener("click",function(){selecionar(i);pausar()});
-      b.addEventListener("mouseenter",function(){selecionar(i);pausar()});
-      b.addEventListener("focus",function(){selecionar(i);pausar()});
-      li.appendChild(b);lista.appendChild(li);return b;
-    });
-    function selecionar(i){
-      if(i===atual)return; atual=i;
-      botoes.forEach(function(b,j){b.classList.toggle("ativo",j===i);b.setAttribute("aria-pressed",j===i?"true":"false")});
-      troca.classList.add("saindo");
-      setTimeout(function(){
-        nomeEl.textContent=CIDADES[i].nome;descEl.textContent=CIDADES[i].desc;
-        troca.classList.remove("saindo");
-      },reduzido?0:280);
-      pecas.forEach(function(p,j){
-        p.alvoZ=j===i?.42:0;
-        if(p.material){p.material.color.set(j===i?0x19c8e8:CIDADES[j].cor);
-          p.material.emissive&&p.material.emissive.set(j===i?0x0a5a70:0x000000)}
-        if(p.el)p.el.setAttribute("fill",j===i?"#19c8e8":"#"+CIDADES[j].cor.toString(16).padStart(6,"0"));
-      });
-    }
-    function pausar(){pausado=true;if(ciclo){clearInterval(ciclo);ciclo=null}}
-    function iniciarCiclo(){
-      if(reduzido||ciclo||pausado)return;
-      ciclo=setInterval(function(){if(visivel)selecionar((atual+1)%CIDADES.length)},5000);
-    }
-    palco.addEventListener("pointerleave",function(){/* hover pausa; ciclo só volta no próximo carregamento */});
-    function fallback(){
-      var fb=document.getElementById("mapaFallback");fb.classList.add("mostra");
-      var polys=CIDADES.map(function(c,i){
-        var pts=FORMAS[i].map(function(p){return (50+(c.lon+p[0]+40.92)*105).toFixed(1)+","+(50+(-(c.lat+p[1])-3.98)*105).toFixed(1)}).join(" ");
-        return '<polygon data-peca="'+i+'" points="'+pts+'" fill="#'+c.cor.toString(16).padStart(6,"0")+'" stroke="rgba(255,255,255,.35)" stroke-width=".6"/>';
-      }).join("");
-      fb.innerHTML='<svg viewBox="0 0 100 100" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="max-height:600px">'+polys+'</svg>';
-      pecas=CIDADES.map(function(c,i){return{alvoZ:0,el:fb.querySelector('[data-peca="'+i+'"]')}});
-      selecionar(0);
-    }
-    function iniciar(){
-      if(!window.THREE){fallback();iniciarCiclo();return}
-      var renderer;
-      try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){fallback();iniciarCiclo();return}
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
-      palco.appendChild(renderer.domElement);
-      var cena=new THREE.Scene();
-      var camera=new THREE.PerspectiveCamera(40,1,.1,100);
-      camera.position.set(0,-9.4,10.2);camera.lookAt(0,.1,0);
-      cena.add(new THREE.AmbientLight(0xffffff,.8));
-      var sol=new THREE.DirectionalLight(0xffffff,.9);sol.position.set(4,-3,9);cena.add(sol);
-      var grupo=new THREE.Group();grupo.rotation.x=-.5;cena.add(grupo);
-      pecas=CIDADES.map(function(c,i){
-        var forma=new THREE.Shape();
-        FORMAS[i].forEach(function(p,j){
-          var x=X(c.lon+p[0]*.5),y=Y(c.lat+p[1]*.5);
-          if(j===0)forma.moveTo(x,y);else forma.lineTo(x,y);
-        });
-        forma.closePath();
-        var geo=new THREE.ExtrudeGeometry(forma,{depth:.3,bevelEnabled:true,bevelThickness:.035,bevelSize:.035,bevelSegments:1});
-        var mat=new THREE.MeshStandardMaterial({color:c.cor,roughness:.62,metalness:.06});
-        var mesh=new THREE.Mesh(geo,mat);mesh.userData.indice=i;grupo.add(mesh);
-        var bordas=new THREE.LineSegments(new THREE.EdgesGeometry(geo,24),
-          new THREE.LineBasicMaterial({color:0xbfe9ff,transparent:true,opacity:.35}));
-        mesh.add(bordas);
-        return{mesh:mesh,material:mat,alvoZ:0};
-      });
-      selecionar(0);
-      var ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
-      function apontar(e){
-        var r=renderer.domElement.getBoundingClientRect();
-        mouse.x=((e.clientX-r.left)/r.width)*2-1;mouse.y=-((e.clientY-r.top)/r.height)*2+1;
-        ray.setFromCamera(mouse,camera);
-        var hits=ray.intersectObjects(pecas.map(function(p){return p.mesh}));
-        if(hits.length){selecionar(hits[0].object.userData.indice);pausar()}
-      }
-      renderer.domElement.addEventListener("pointermove",apontar);
-      renderer.domElement.addEventListener("click",apontar);
-      function dimensionar(){
-        var w=palco.clientWidth,h=palco.clientHeight;
-        renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
-      }
-      dimensionar();window.addEventListener("resize",dimensionar);
-      if("IntersectionObserver" in window){
-        new IntersectionObserver(function(es){visivel=es[0].isIntersecting},{threshold:.08}).observe(palco);
-      }else visivel=true;
-      iniciarCiclo();
-      (function animar(){
-        requestAnimationFrame(animar);
-        if(!visivel)return;
-        pecas.forEach(function(p){p.mesh.position.z+=(p.alvoZ-p.mesh.position.z)*.09});
-        renderer.render(cena,camera);
-      })();
-    }
-    if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(iniciar,60)});
-    else setTimeout(iniciar,60);
-  })();
-  </script>
+  <script src="/assets/three.min.js?v=20261218-2" defer></script>
+  <script src="/assets/mapa-ibiapaba.js?v=20261218-2" defer></script>
 </section>
 
 
@@ -832,7 +710,7 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
         <a class="btn btn-verde" href="https://filiacao.podemos.org.br/" target="_blank" rel="noopener">Quero me Filiar
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <figure class="filiacao-balao"><img src="https://podemosibiapaba.nabio.pro/static/img/logopodemos.png" alt="Podemos — Mudar o Brasil" style="width:min(320px,72vw);background:rgba(255,255,255,.97);border-radius:26px;padding:22px 28px;box-shadow:0 30px 50px -18px rgba(0,0,0,.45)"><figcaption>MUDAR O BRASIL</figcaption></figure>
+      <figure class="filiacao-balao"><span class="logo-marca logo-grande" role="img" aria-label="Podemos — Mudar o Brasil"></span><figcaption>MUDAR O BRASIL</figcaption></figure>
     </div>
   </div>
 </section>
@@ -844,7 +722,7 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
     <div class="rodape-grade">
       <div class="rodape-marca">
         <a class="logo" href="/" aria-label="Podemos Ibiapaba — início">
-          <img src="https://podemosibiapaba.nabio.pro/static/img/logopodemos.png" alt="Podemos Ibiapaba" style="height:58px;width:190px;object-fit:contain;background:rgba(255,255,255,.96);border-radius:16px;padding:2px 8px"></a>
+          <span class="logo-marca" role="img" aria-label="Podemos Ibiapaba"></span></a>
         <p>Um partido feito por pessoas reais, com propostas modernas e foco na transparência. Junte-se ao movimento que está transformando a política na região.</p>
         <p class="rodape-slogan">MUDAR O BRASIL</p>
       </div>
@@ -872,7 +750,7 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
     <div class="rodape-base">
       <span>© 2026 Podemos Ibiapaba. Todos os direitos reservados.</span>
       <span>Foto da serra: Parque Nacional de Ubajara — Wikimedia Commons</span>
-      <span>Desenvolvido por: <a href="https://nabio.pro" target="_blank" rel="noopener">Nabio Pro</a></span>
+      <span>Desenvolvido por: <a href="https://nabio.pro" target="_blank" rel="noopener">Nabio Pro</a> · <span class="credito-dev">Feito por <a href="https://instagram.com/emannuel.dev" target="_blank" rel="noopener">@emannuel.dev</a></span></span>
     </div>
   </div>
 </footer>
@@ -913,15 +791,24 @@ footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;o
   var botao = document.getElementById("hamburguer"), menu = document.getElementById("menuMobile");
   botao.addEventListener("click", function(){
     var aberto = menu.classList.toggle("aberto");
+    document.body.classList.toggle("menu-aberto", aberto);
     botao.setAttribute("aria-expanded", aberto);
     botao.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
     document.body.style.overflow = aberto ? "hidden" : "";
   });
   menu.querySelectorAll("a").forEach(function(a){
     a.addEventListener("click", function(){
-      menu.classList.remove("aberto"); document.body.style.overflow = "";
+      menu.classList.remove("aberto"); document.body.classList.remove("menu-aberto"); document.body.style.overflow = "";
       botao.setAttribute("aria-expanded","false");
     });
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && menu.classList.contains("aberto")){
+      menu.classList.remove("aberto"); document.body.classList.remove("menu-aberto");
+      document.body.style.overflow = ""; botao.setAttribute("aria-expanded","false");
+      botao.setAttribute("aria-label","Abrir menu"); botao.focus();
+    }
   });
 
   /* reveals escalonados */

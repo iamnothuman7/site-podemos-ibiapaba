@@ -5,30 +5,41 @@
   var progresso = document.getElementById("progresso");
   function aoRolar() {
     var y = window.scrollY || 0;
-    if (nav) nav.classList.toggle("rolou", y > 40);
+    if (nav) nav.classList.toggle("rolou", y > 40); nav.classList.toggle("capsula", y > 40);
     if (progresso) {
       var max = document.documentElement.scrollHeight - window.innerHeight;
       progresso.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + "%";
     }
   }
+  // indicador da página atual
+  var caminho = window.location.pathname;
+  document.querySelectorAll(".nav-links a, .menu-mobile a").forEach(function (a) {
+    var href = a.getAttribute("href");
+    if (!href || href.charAt(0) !== "/") return;
+    var ativo = href === "/" ? caminho === "/" : caminho.indexOf(href) === 0;
+    if (ativo) { a.classList.add("ativo"); a.setAttribute("aria-current", "page"); }
+  });
   window.addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
 
   var hamb = document.getElementById("hamburguer");
   var menu = document.getElementById("menuMobile");
   if (hamb && menu) {
+    function fecharMenu() {
+      menu.classList.remove("aberto"); document.body.classList.remove("menu-aberto");
+      document.body.style.overflow = "";
+      hamb.setAttribute("aria-expanded", "false"); hamb.setAttribute("aria-label", "Abrir menu");
+    }
     hamb.addEventListener("click", function () {
       var aberto = menu.classList.toggle("aberto");
+      document.body.classList.toggle("menu-aberto", aberto);
       hamb.setAttribute("aria-expanded", aberto ? "true" : "false");
       hamb.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
       document.body.style.overflow = aberto ? "hidden" : "";
+      if (aberto) { var primeiro = menu.querySelector("a"); if (primeiro) primeiro.focus({preventScroll:true}); }
     });
-    menu.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        menu.classList.remove("aberto");
-        document.body.style.overflow = "";
-      });
-    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.classList.contains("aberto")) { fecharMenu(); hamb.focus(); } });
+    menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", fecharMenu); });
   }
 
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {

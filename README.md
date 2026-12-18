@@ -16,6 +16,10 @@ assets/site.css + assets/site.js  sistema visual das internas
                   Wikimedia Commons, licença livre — vai embutida
                   no próprio arquivo)
 assets/
+  site.css                    sistema visual + logo oficial sem fundo (SVG embutido)
+  site.js                     nav, menu mobile, filtros e formulários
+  mapa-ibiapaba.js            mapa 3D com limites municipais reais (IBGE)
+  three.min.js                Three.js local (mapa sem depender de CDN)
   favicon.svg                 balão "20" do Podemos
 screenshots/      prévias de revisão (gitignored, não vão para o site)
 ```
