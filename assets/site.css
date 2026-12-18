@@ -349,38 +349,25 @@ background-image:url("data:image/svg+xml;charset=utf-8,%3C?xml%20version=%221.0%
  .mapa-texto{min-height:0}
 }
 
-/* ===== desfoque progressivo nas bordas (pedido 2026-12-18) =====
-   Faixas fixas no topo e embaixo (estilo iOS): o conteúdo desfoca ao
-   sair/entrar pelas bordas e o centro fica em foco. A intensidade vem
-   da rolagem via --foco-topo/--foco-base (0..1, definidas no JS):
-   desligado na primeira tela, entra suave ao rolar e o de baixo some
-   perto do fim da página para o rodapé ficar legível. Fica abaixo do
-   nav (110) e do menu mobile (105), acima do conteúdo; não captura
-   cliques nem toques. */
-body{--foco-topo:0;--foco-base:0}
-body::before,body::after{content:"";position:fixed;left:0;right:0;z-index:90;
+/* ===== desfoque progressivo no topo (pedido 2026-12-18) =====
+   Faixa fixa só em cima (estilo iOS): o conteúdo desfoca ao sair pelo
+   topo e o centro fica em foco; embaixo sem desfoque (decisão do
+   usuário). Intensidade pela rolagem via --foco-topo (0..1, JS):
+   desligado na primeira tela, entra suave ao rolar. Abaixo do nav
+   (110) e do menu mobile (105); não captura cliques nem toques. */
+body{--foco-topo:0}
+body::before{content:"";position:fixed;left:0;right:0;z-index:90;
 pointer-events:none;
 backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35)}
 body::before{top:0;height:118px;opacity:var(--foco-topo);
 background:linear-gradient(180deg,rgba(13,28,42,.15),rgba(13,28,42,0) 78%);
 -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.92) 38%,rgba(0,0,0,.55) 68%,transparent 100%);
 mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.92) 38%,rgba(0,0,0,.55) 68%,transparent 100%)}
-body::after{bottom:0;height:104px;opacity:var(--foco-base);
-background:linear-gradient(0deg,rgba(13,28,42,.14),rgba(13,28,42,0) 78%);
--webkit-mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.92) 38%,rgba(0,0,0,.55) 68%,transparent 100%);
-mask-image:linear-gradient(0deg,#000 0%,rgba(0,0,0,.92) 38%,rgba(0,0,0,.55) 68%,transparent 100%)}
-body.menu-aberto::before,body.menu-aberto::after{opacity:0!important}
-@media(max-width:760px){
- body::before{height:96px}
- body::after{height:76px}
- body::before,body::after{backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3)}
-}
 @media(prefers-reduced-motion:reduce){
  body::before{opacity:calc(var(--foco-topo)*.4)}
- body::after{opacity:calc(var(--foco-base)*.4)}
 }
 @media(prefers-reduced-transparency:reduce){
- body::before,body::after{display:none}
+ body::before{display:none}
 }
 
 /* ===== transição rápida entre páginas (pedido 2026-12-18) ===== */
