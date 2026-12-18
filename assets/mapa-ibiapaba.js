@@ -92,6 +92,15 @@ function iniciar(){
   }
   renderer.domElement.addEventListener("pointermove",function(e){if(e.pointerType==="mouse")apontar(e)});
   renderer.domElement.addEventListener("pointerdown",apontar);
+  /* vértices reais de todas as peças, na base (z=0) e no topo já com a
+     peça selecionada levantada (extrusão .34 + lift .34 + bevel ≈ .72):
+     o enquadramento projeta todos eles e garante margem em todos os
+     lados, em qualquer seleção — nenhuma peça cortada (2026-12-18) */
+  var vertices=[];
+  FORMAS.forEach(function(f){f.forEach(function(p){
+    vertices.push(new THREE.Vector3(p[0],p[1],0));
+    vertices.push(new THREE.Vector3(p[0],p[1],.72));
+  })});
   function dimensionar(){
     var w=palco.clientWidth,h=palco.clientHeight;if(!w||!h)return;
     renderer.setSize(w,h);camera.aspect=w/h;
@@ -99,8 +108,31 @@ function iniciar(){
     var distY=(tam.y*.62)/(2*Math.tan(vFov/2));
     var distX=(tam.x*.78)/(2*Math.tan(vFov/2)*camera.aspect);
     var dist=Math.max(distY,distX)*1.22+2.2;
-    camera.position.set(centro.x,centro.y-dist*.58,dist*.82);
-    camera.lookAt(centro.x,centro.y+.12,0);
+    var alvo=new THREE.Vector3(centro.x,centro.y,.18);
+    var margem=.88; /* ocupa no máximo 88% da meia-tela: respiro em volta */
+    for(var passo=0;passo<5;passo++){
+      camera.position.set(alvo.x,alvo.y-dist*.58,alvo.z+dist*.82);
+      camera.lookAt(alvo);
+      camera.updateProjectionMatrix();
+      camera.updateMatrixWorld();
+      var minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9,v=new THREE.Vector3();
+      for(var i=0;i<vertices.length;i++){
+        v.copy(vertices[i]).project(camera);
+        if(v.x<minX)minX=v.x;if(v.x>maxX)maxX=v.x;
+        if(v.y<minY)minY=v.y;if(v.y>maxY)maxY=v.y;
+      }
+      /* recentra o conjunto projetado deslocando o alvo no plano da câmera */
+      var meiaAltura=Math.tan(vFov/2)*dist,meiaLargura=meiaAltura*camera.aspect;
+      var direita=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0);
+      var cima=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1);
+      alvo.addScaledVector(direita,(minX+maxX)/2*meiaLargura);
+      alvo.addScaledVector(cima,(minY+maxY)/2*meiaAltura);
+      var escala=Math.max((maxX-minX)/2,(maxY-minY)/2)/margem;
+      dist*=escala;
+      if(Math.abs(escala-1)<.002)break;
+    }
+    camera.position.set(alvo.x,alvo.y-dist*.58,alvo.z+dist*.82);
+    camera.lookAt(alvo);
     camera.updateProjectionMatrix();
   }
   dimensionar();

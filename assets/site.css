@@ -145,7 +145,6 @@ footer ul a:hover{color:var(--verde-claro)}
 .rodape-sobre{color:rgba(255,255,255,.72);margin-top:20px;max-width:36ch}
 .rodape-base{border-top:1px solid rgba(255,255,255,.14);padding:26px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.86rem;color:rgba(255,255,255,.6);font-weight:600}
 .rodape-base a{color:rgba(255,255,255,.85)}
-.rodape-gigante{font-size:clamp(5rem,17vw,15rem);font-weight:900;letter-spacing:-.05em;line-height:.85;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);user-select:none;pointer-events:none;margin-bottom:-.18em;white-space:nowrap;overflow:hidden}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
 .reveal.visivel{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
@@ -288,7 +287,6 @@ align-items:center;gap:10px 36px;font-size:.86rem;color:rgba(255,255,255,.58);fo
 footer .rodape-base>span:last-child{margin-left:auto}
 footer .rodape-base a{color:rgba(255,255,255,.88);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
 footer .rodape-base a:hover{color:#8fe6ae;border-color:rgba(143,230,174,.6)}
-footer .rodape-gigante{margin-top:6px}
 @media(max-width:960px){footer .rodape-grade{grid-template-columns:1fr 1fr;gap:40px 44px}
  footer .rodape-marca,footer .rodape-grade>:first-child{grid-column:1/-1}footer .rodape-marca p,footer .rodape-sobre{max-width:52ch}}
 @media(max-width:560px){
@@ -571,7 +569,6 @@ body.pagina-inicial .filiacao .filiacao-conteudo .btn{margin-top:30px;align-self
  footer .rodape-slogan{margin-top:14px}
  footer .rodape-col h4,footer h3{margin:2px 0 12px}
  footer .rodape-col a,footer .rodape-col span{padding:4px 0}
- footer .rodape-gigante{font-size:clamp(3.4rem,15.5vw,5.2rem)}
  footer .rodape-base{padding:20px 0 24px}
 }
 
@@ -606,7 +603,6 @@ body.pagina-inicial .filiacao .filiacao-conteudo .btn{margin-top:30px;align-self
  body.pagina-inicial .mini-titulo i{flex:none;margin-left:6px}
 }
 @media(max-width:760px){
- footer .rodape-gigante{margin-bottom:0;line-height:.95}
 }
 @media(max-width:860px){
  body.pagina-inicial .noticia.destaque{grid-row:auto}
@@ -616,3 +612,21 @@ body.pagina-inicial .filiacao .filiacao-conteudo .btn{margin-top:30px;align-self
 /* skip-link acessibilidade (auditoria 2026-12-18) */
 .pular-conteudo{position:fixed;left:16px;top:-80px;z-index:300;background:var(--marinho,#182838);color:#fff;font-weight:700;padding:12px 20px;border-radius:999px;transition:top .25s}
 .pular-conteudo:focus{top:16px}
+
+
+/* ===== rodapé limpo, sem watermark gigante (pedido 2026-12-18) =====
+   A palavra "podemos" em outline atravessando os créditos saiu.
+   Fica: grade de colunas, fio em gradiente verde→azul e linha de
+   créditos respirando — © à esquerda, foto ao centro, crédito à direita. */
+footer .rodape-grade{padding-bottom:52px}
+footer .rodape-base{position:relative;border-top:none;padding:26px 0 30px;
+ align-items:center;gap:10px 40px}
+footer .rodape-base::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(56,200,120,.55) 22%,rgba(0,152,216,.55) 78%,transparent)}
+footer .rodape-base .credito-dev{opacity:.75;font-size:.86rem}
+footer .rodape-base .credito-dev a{color:rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.28)}
+footer .rodape-base .credito-dev a:hover{color:#8fe6ae;border-color:rgba(143,230,174,.65)}
+@media(max-width:560px){
+ footer .rodape-grade{padding-bottom:40px}
+ footer .rodape-base{padding:22px 0 26px;gap:7px}
+}
