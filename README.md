@@ -9,7 +9,9 @@ repositório é exatamente o que vai para o ar.
 ## Estrutura
 
 ```
-index.html        página inicial (HTML + CSS + JS em um arquivo;
+index.html        página inicial (HTML + CSS + JS, mapa 3D da serra;
+noticias/ projetos/ fundacao/ filiacao/  páginas internas migradas
+assets/site.css + assets/site.js  sistema visual das internas
                   a foto do hero — Parque Nacional de Ubajara,
                   Wikimedia Commons, licença livre — vai embutida
                   no próprio arquivo)
@@ -30,10 +32,14 @@ no navegador e faça push. Nada de build.
 
 ## Estado atual / próximos passos
 
-- Só a **home** é nova. Notícias, projetos, filiação, ideia da
-  população e fundação ainda apontam para as páginas atuais em
-  `podemosibiapaba.nabio.pro` (links absolutos no `index.html`).
-- Etapa seguinte: migrar as páginas internas para este repositório e
-  trocar os links absolutos por caminhos relativos.
-- Conteúdo (notícias, projetos, valores) é o real do site atual —
-  atualizar aqui conforme novas publicações saírem.
+- Migração completa do site antigo (18/12/2026): home, notícias (5
+  artigos), projetos (3), ideia da população, fundação e filiação,
+  com copy e imagens reais do site anterior (imagens referenciadas
+  por URL do domínio antigo enquanto os binários não sobem no push).
+- Filiação: todos os botões apontam para o formulário oficial do
+  Podemos nacional, https://filiacao.podemos.org.br/ — a página
+  `/filiacao/` é só apresentação, sem coleta de dados.
+- Pendente: conectar o endpoint de envio do formulário de ideia
+  (hoje mostra aviso honesto de que o envio está sendo conectado).
+- Conteúdo é o real do site antigo — atualizar aqui conforme novas
+  publicações saírem.

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envie sua Ideia | Podemos Ibiapaba</title>
+<meta name="description" content="Tem um projeto ou uma solução para sua cidade? Compartilhe conosco! Sua iniciativa pode se tornar realidade e beneficiar toda a nossa região.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Envie sua Ideia | Podemos Ibiapaba">
+<meta property="og:description" content="Tem um projeto ou uma solução para sua cidade? Compartilhe conosco! Sua iniciativa pode se tornar realidade e beneficiar toda a nossa região.">
+<meta property="og:url" content="https://podemosibiapaba.duckdns.org/projetos/enviar-ideia/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="/" aria-label="Podemos Ibiapaba — início"><img class="logo-oficial" src="https://podemosibiapaba.nabio.pro/static/img/logopodemos.png" alt="Podemos Ibiapaba"></a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/projetos/">Projetos</a>
+      <a href="/projetos/enviar-ideia/">Ideia da População</a><a href="/fundacao/">Fundação</a>
+      <a class="btn btn-verde btn-nav" href="https://filiacao.podemos.org.br/" target="_blank" rel="noopener">Filiar-se Agora</a>
+    </nav>
+    <button class="hamburguer" id="hamburguer" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuMobile"><span></span><span></span><span></span></button>
+    <div class="progresso" id="progresso" aria-hidden="true"></div>
+  </div>
+</header>
+<nav class="menu-mobile" id="menuMobile" aria-label="Menu">
+  <a href="/">Início <small>01</small></a><a href="/noticias/">Notícias <small>02</small></a>
+  <a href="/projetos/">Projetos <small>03</small></a><a href="/projetos/enviar-ideia/">Ideia da População <small>04</small></a>
+  <a href="/fundacao/">Fundação <small>05</small></a>
+  <a class="btn btn-verde" href="https://filiacao.podemos.org.br/" target="_blank" rel="noopener">Filiar-se Agora</a>
+</nav>
+<main>
+<div class="pagina-topo"><div class="container">
+  <nav class="migalhas" aria-label="Você está aqui"><a href="/">Início</a> <span aria-hidden="true">/</span> <a href="/projetos/">Projetos</a> <span aria-hidden="true">/</span> <span>Envie sua Ideia</span></nav>
+  <p class="eyebrow">Ideia da População</p>
+  <h1>Envie sua <span class="serifa">Ideia</span></h1>
+  <p class="sub">Tem um projeto ou uma solução para sua cidade? Compartilhe conosco! Sua iniciativa pode se tornar realidade e beneficiar toda a nossa região.</p>
+</div></div>
+<section class="constelacao"><div class="container">
+  <form class="form-cartao" data-endpoint-pendente novalidate>
+    <div class="form-grade">
+      <div class="campo largo"><label for="titulo">Título da Ideia <span class="req" aria-hidden="true">*</span></label>
+        <input id="titulo" name="titulo" type="text" required placeholder="Resumo da sua proposta" autocomplete="off"></div>
+      <div class="campo largo"><label for="area">Área <span class="req" aria-hidden="true">*</span></label>
+        <select id="area" name="area" required><option value="">Selecione uma área</option><option value="Saúde">Saúde</option><option value="Educação">Educação</option><option value="Infraestrutura">Infraestrutura</option><option value="Meio Ambiente">Meio Ambiente</option><option value="Esporte e Lazer">Esporte e Lazer</option><option value="Cultura">Cultura</option><option value="Segurança">Segurança</option><option value="Turismo">Turismo</option><option value="Agricultura">Agricultura</option><option value="Tecnologia">Tecnologia</option><option value="Outro">Outro</option></select></div>
+      <div class="campo largo"><label for="descricao">Descrição Detalhada <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="descricao" name="descricao" required placeholder="Explique sua ideia, o problema que ela resolve e como ela pode ser implementada..."></textarea></div>
+      <div class="campo"><label for="capa">Capa do Projeto (Opcional)</label>
+        <input id="capa" name="capa" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+        <span class="dica">JPG ou PNG, máximo 5MB.</span></div>
+      <div class="campo"><label for="documento">Documento PDF (Opcional)</label>
+        <input id="documento" name="documento" type="file" accept=".pdf,application/pdf">
+        <span class="dica">PDF, máximo 10MB.</span></div>
+      <div class="campo largo"><label class="aceite"><input type="checkbox" name="termos" required>
+        <span>Autorizo a publicação da minha ideia e o contato da equipe para mais detalhes, conforme os termos e a política de dados. <span class="req" aria-hidden="true">*</span></span></label></div>
+    </div>
+    <p class="form-nota">Ao enviar sua ideia, você autoriza nossa equipe a entrar em contato para mais detalhes. Privacidade garantida conforme nossa política de dados.</p>
+    <div class="form-acoes"><button class="btn btn-verde" type="submit">Enviar Ideia</button></div>
+    <div class="form-aviso" role="status" tabindex="-1">O envio online está sendo conectado ao novo site. Sua ideia ainda não foi enviada — tente novamente em breve ou fale com a equipe do Podemos Ibiapaba.</div>
+  </form>
+</div></section>
+</main>
+<footer>
+  <div class="container">
+    <div class="rodape-grade">
+      <div>
+        <a class="logo" href="/" aria-label="Podemos Ibiapaba — início"><img class="logo-oficial rodape-logo" src="https://podemosibiapaba.nabio.pro/static/img/logopodemos.png" alt="Podemos Ibiapaba"></a>
+        <p class="rodape-sobre">Um partido feito por pessoas reais, com propostas modernas e foco na transparência. Junte-se ao movimento que está transformando a política na região.</p>
+        <p class="rodape-sobre">Ibiapaba - CE</p>
+      </div>
+      <div><h3>Navegação</h3><ul>
+        <li><a href="/">Início</a></li><li><a href="/noticias/">Notícias</a></li>
+        <li><a href="/projetos/">Projetos</a></li><li><a href="/fundacao/">Fundação</a></li></ul></div>
+      <div><h3>Participe</h3><ul>
+        <li><a href="https://filiacao.podemos.org.br/" target="_blank" rel="noopener">Filiar-se Agora</a></li>
+        <li><a href="/projetos/enviar-ideia/">Ideia da População</a></li>
+        <li><a href="https://fundacaopodemos.org.br/" target="_blank" rel="noopener">Fundação Nacional</a></li></ul></div>
+      <div><h3>Onde estamos</h3><ul>
+        <li>Serra da Ibiapaba — Ceará</li><li>16 municípios de atuação</li>
+        <li>@podemos.ibiapaba</li></ul></div>
+    </div>
+    <div class="rodape-base">
+      <span>© 2026 Podemos Ibiapaba. Todos os direitos reservados.</span>
+      <span>Desenvolvido por: <a href="https://nabio.pro" target="_blank" rel="noopener">Nabio Pro</a></span>
+    </div>
+    <div class="rodape-gigante" aria-hidden="true">podemos</div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
