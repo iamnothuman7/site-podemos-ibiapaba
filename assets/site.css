@@ -408,7 +408,7 @@ body.pagina-inicial .filiacao .filiacao-cartao{display:flex;flex-direction:colum
 body.pagina-inicial .filiacao .filiacao-balao{order:1;justify-self:center;margin-bottom:30px}
 body.pagina-inicial .filiacao .logo-grande{width:min(264px,68vw);height:auto;aspect-ratio:330/144}
 body.pagina-inicial .filiacao .filiacao-balao figcaption{display:none}
-body.pagina-inicial .filiacao .filiacao-conteudo{order:2;display:flex;flex-direction:column;align-items:center}
+body.pagina-inicial .filiacao .filiacao-conteudo{order:2;display:flex;flex-direction:column;align-items:center;width:100%;max-width:100%;min-width:0}
 body.pagina-inicial .filiacao .eyebrow{justify-content:center}
 body.pagina-inicial .filiacao .filiacao-conteudo h2{margin:18px 0 14px}
 body.pagina-inicial .filiacao .filiacao-conteudo p{margin-inline:auto}
@@ -512,7 +512,10 @@ body.pagina-inicial .filiacao .filiacao-conteudo .btn{margin-top:30px;align-self
  body.pagina-inicial .filiacao .filiacao-cartao{padding:40px 24px 42px;border-radius:26px}
  body.pagina-inicial .filiacao .filiacao-balao{margin-bottom:24px}
  body.pagina-inicial .filiacao .logo-grande{width:min(224px,64vw)}
- body.pagina-inicial .filiacao .filiacao-conteudo h2{font-size:2.18rem;margin:15px 0 12px}
+ body.pagina-inicial .filiacao .filiacao-conteudo h2{font-size:min(2.18rem,9.6vw);margin:15px 0 12px;max-width:100%;overflow-wrap:break-word}
+ body.pagina-inicial .filiacao .eyebrow{white-space:normal;text-align:center;font-size:min(.72rem,3.1vw);letter-spacing:.2em}
+ body.pagina-inicial .filiacao .filiacao-conteudo p{width:min(50ch,100%)}
+ body.pagina-inicial .filiacao .filiacao-conteudo .btn{max-width:100%;white-space:normal;text-align:center;justify-content:center}
  body.pagina-inicial .filiacao .filiacao-conteudo p{font-size:.98rem;line-height:1.6}
  body.pagina-inicial .filiacao .filiacao-conteudo .btn{margin-top:26px;padding:16px 30px}
 }
