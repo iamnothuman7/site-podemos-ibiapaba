@@ -89,15 +89,58 @@
     });
   });
 
-  // formulários: endpoint ainda sendo conectado — aviso honesto, sem fingir envio
-  document.querySelectorAll("form[data-endpoint-pendente]").forEach(function (form) {
-    form.addEventListener("submit", function (ev) {
+  // Ideia da População: tentativa real de envio ao sistema atual (Django do
+  // site antigo), com os nomes de campo exatos dele. Cross-origin sem token
+  // CSRF tende a ser rejeitado (403/CORS) até existir proxy/backend próprio;
+  // por isso qualquer falha mostra aviso honesto e preserva os dados, e só
+  // uma resposta 2xx de verdade é tratada como envio concluído.
+  var formIdeia = document.getElementById("formIdeia");
+  if (formIdeia) {
+    formIdeia.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      var aviso = form.querySelector(".form-aviso");
-      if (aviso) { aviso.classList.add("mostra"); aviso.focus && aviso.focus(); }
+      var aviso = formIdeia.querySelector(".form-aviso");
+      function mostrar(texto) {
+        if (!aviso) return;
+        aviso.textContent = texto;
+        aviso.classList.add("mostra");
+        aviso.focus && aviso.focus();
+      }
+      if (!formIdeia.checkValidity()) { formIdeia.reportValidity(); return; }
+      var limites = [["arquivo_pdf", 10], ["foto", 5]];
+      for (var i = 0; i < limites.length; i++) {
+        var campo = formIdeia.elements[limites[i][0]];
+        if (campo && campo.files && campo.files[0] && campo.files[0].size > limites[i][1] * 1024 * 1024) {
+          mostrar("O arquivo em “" + (limites[i][0] === "arquivo_pdf" ? "Projeto em PDF" : "Anexar Foto") +
+            "” passa do limite de " + limites[i][1] + "MB. Sua ideia ainda não foi enviada — troque o arquivo e tente de novo.");
+          campo.focus();
+          return;
+        }
+      }
+      var botao = formIdeia.querySelector("button[type=submit]");
+      var rotulo = botao ? botao.textContent : "";
+      if (botao) { botao.disabled = true; botao.textContent = "Enviando…"; }
+      var dados = new FormData(formIdeia);
+      ["arquivo_pdf", "foto"].forEach(function (nome) {
+        var f = dados.get(nome);
+        if (f && !f.size && !f.name) dados.delete(nome);
+      });
+      fetch(formIdeia.action, { method: "POST", body: dados, credentials: "omit" })
+        .then(function (resp) {
+          if (resp.ok) {
+            formIdeia.reset();
+            mostrar("Ideia enviada com sucesso! Nossa equipe entrará em contato para mais detalhes. Obrigado por participar.");
+          } else {
+            mostrar("Não conseguimos enviar agora (o sistema respondeu " + resp.status + "). Sua ideia ainda NÃO foi enviada — seus dados continuam preenchidos aqui. Tente novamente em breve ou fale com a equipe do Podemos Ibiapaba.");
+          }
+        })
+        .catch(function () {
+          mostrar("Não conseguimos enviar agora: o envio online ainda está sendo conectado ao novo site. Sua ideia ainda NÃO foi enviada — seus dados continuam preenchidos aqui. Tente novamente em breve ou fale com a equipe do Podemos Ibiapaba.");
+        })
+        .then(function () {
+          if (botao) { botao.disabled = false; botao.textContent = rotulo; }
+        });
     });
-  });
+  }
 
   // filiação em 2 etapas
   var formFil = document.getElementById("formFiliacao");

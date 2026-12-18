@@ -136,7 +136,7 @@ background:radial-gradient(700px 380px at 90% 0%,rgba(56,200,120,.4),transparent
 /* rodapé */
 footer{background:var(--marinho);color:#fff;padding:84px 0 0;position:relative;overflow:hidden}
 .rodape-grade{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;padding-bottom:64px}
-@media(max-width:960px){.rodape-grade{grid-template-columns:1fr 1fr;gap:40px}}
+@media(max-width:960px){footer .rodape-grade{grid-template-columns:1fr 1fr;gap:40px}}
 @media(max-width:520px){.rodape-grade{grid-template-columns:1fr}}
 footer h3{font-size:.74rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#8fe6ae;margin-bottom:20px}
 footer ul{list-style:none;display:flex;flex-direction:column;gap:12px}
@@ -236,3 +236,66 @@ body.menu-aberto .hamburguer span{background:var(--marinho)}
 @media(max-width:960px){.pagina-inicial .mapa-palco{height:min(620px,150vw)}}
 @media(max-width:640px){.pagina-inicial .mapa-palco{height:min(560px,158vw)}.pagina-inicial .mapa-cidades button{min-height:44px}}
 
+
+/* ===== ajustes finos 2026-12-18: nav glass, logo opticamente alinhada, rodapé ===== */
+/* vidro já no topo, sutil sobre o hero */
+.nav .nav-inner{background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.05) 55%,rgba(255,255,255,.09));
+backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);
+border:1px solid rgba(255,255,255,.24);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.08),0 18px 42px -24px rgba(6,20,32,.5)}
+/* cápsula ao rolar: vidro de verdade */
+.nav.rolou .nav-inner,.nav.capsula .nav-inner,body.menu-aberto .nav .nav-inner{
+background:linear-gradient(135deg,rgba(255,255,255,.74),rgba(255,255,255,.5) 55%,rgba(255,255,255,.62));
+backdrop-filter:blur(22px) saturate(1.85) brightness(1.04);-webkit-backdrop-filter:blur(22px) saturate(1.85) brightness(1.04);
+border:1px solid rgba(255,255,255,.68);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.4),0 26px 56px -26px rgba(10,26,38,.45),0 5px 18px -8px rgba(10,26,38,.2)}
+.hamburguer{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5);
+backdrop-filter:blur(12px) saturate(1.6);-webkit-backdrop-filter:blur(12px) saturate(1.6);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.nav.rolou .hamburguer,.nav.capsula .hamburguer,body.menu-aberto .hamburguer{
+background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.75);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 20px -10px rgba(10,26,38,.35)}
+/* painel mobile em vidro escuro */
+.menu-mobile{background:linear-gradient(160deg,rgba(13,28,42,.84),rgba(24,40,56,.8) 55%,rgba(13,53,36,.84));
+backdrop-filter:blur(26px) saturate(1.55);-webkit-backdrop-filter:blur(26px) saturate(1.55)}
+/* logo: alinhamento óptico — o "20" sobe acima da palavra, então a palavra
+   "podemos" é centrada na linha dos links/botão, não o bloco inteiro */
+.logo-marca{transition:width .4s cubic-bezier(.22,1,.36,1),height .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)}
+.nav .logo-marca{width:140px;height:61px;transform:translateY(-4px)}
+.nav.rolou .logo-marca,.nav.capsula .logo-marca{width:126px;height:55px;transform:translateY(-2px)}
+footer .logo-marca{width:156px;height:68px;transform:translateY(-3px)}
+@media(max-width:1020px){
+ .nav .logo-marca{width:118px;height:51px;transform:translateY(-3px)}
+ .nav.rolou .logo-marca,.nav.capsula .logo-marca{width:110px;height:48px;transform:translateY(-2px)}
+}
+@media(max-width:400px){
+ .nav .logo-marca{width:106px;height:46px}
+ .nav.rolou .logo-marca,.nav.capsula .logo-marca{width:100px;height:44px}
+}
+/* rodapé: respiro, colunas equilibradas, base confortável */
+footer{padding:76px 0 0;background:linear-gradient(180deg,#16263a,var(--marinho) 38%,#121f2e)}
+footer .rodape-grade{grid-template-columns:1.6fr 1fr 1fr 1.1fr;gap:44px 52px;padding-bottom:56px;align-items:start}
+footer .rodape-marca p,footer .rodape-sobre{color:rgba(255,255,255,.7);max-width:34ch;margin-top:18px;font-size:.97rem;line-height:1.65}
+footer .rodape-slogan{margin-top:22px;font-size:.74rem;font-weight:800;letter-spacing:.42em;color:#8fe6ae}
+footer .rodape-col h4,footer h3{font-size:.73rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.52);margin:6px 0 18px}
+footer .rodape-col a,footer .rodape-col span{display:block;padding:5px 0;color:rgba(255,255,255,.86);font-weight:600;text-decoration:none;transition:color .25s,transform .25s}
+footer .rodape-col a:hover,footer ul a:hover{color:#8fe6ae;transform:translateX(4px)}
+footer ul{gap:4px}
+footer ul li{padding:5px 0;color:rgba(255,255,255,.86);font-weight:600}
+footer ul a{display:inline-block;transition:color .25s,transform .25s}
+footer .rodape-base{border-top:1px solid rgba(255,255,255,.12);padding:24px 0 28px;display:flex;flex-wrap:wrap;
+align-items:center;gap:10px 36px;font-size:.86rem;color:rgba(255,255,255,.58);font-weight:600}
+footer .rodape-base>span:last-child{margin-left:auto}
+footer .rodape-base a{color:rgba(255,255,255,.88);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+footer .rodape-base a:hover{color:#8fe6ae;border-color:rgba(143,230,174,.6)}
+footer .rodape-gigante{margin-top:6px}
+@media(max-width:960px){footer .rodape-grade{grid-template-columns:1fr 1fr;gap:40px 44px}
+ footer .rodape-marca,footer .rodape-grade>:first-child{grid-column:1/-1}footer .rodape-marca p,footer .rodape-sobre{max-width:52ch}}
+@media(max-width:560px){
+ footer{padding:60px 0 0}
+ footer .rodape-grade{grid-template-columns:1fr 1fr;gap:34px 28px;padding-bottom:44px}
+ footer .rodape-marca,footer .rodape-grade>:first-child{grid-column:1/-1}
+ footer .logo-marca{width:138px;height:60px}
+ footer .rodape-base{flex-direction:column;align-items:flex-start;gap:8px;padding:22px 0 26px}
+ footer .rodape-base>span:last-child{margin-left:0}
+}
