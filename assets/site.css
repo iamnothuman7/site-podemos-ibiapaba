@@ -397,3 +397,218 @@ html.transicao-entrada main{animation:transicao-sobe .45s cubic-bezier(.22,1,.36
  .transicao,.transicao-centro{transition:none}
  .transicao-icone,.transicao.ativa .transicao-barra,html.transicao-entrada main{animation:none}
 }
+
+/* ===== correção mobile profunda (pedido 2026-12-18) =====
+   Mapa coeso e protagonista, cards compactos para ver o conjunto sem
+   rolar tanto, CTA final centrado e densificação geral no mobile.
+   Desktop (>860px) intacto. Especificidade body.pagina-inicial para
+   vencer os <style> inline da home. */
+
+/* --- CTA final de filiação: logo no topo, CTA no meio, botão embaixo centrado --- */
+body.pagina-inicial .filiacao .filiacao-cartao{display:flex;flex-direction:column;align-items:center;
+ text-align:center;max-width:880px;margin-inline:auto;padding:52px 48px 56px;gap:0}
+body.pagina-inicial .filiacao .filiacao-balao{order:1;justify-self:center;margin-bottom:30px}
+body.pagina-inicial .filiacao .logo-grande{width:min(264px,68vw);height:auto;aspect-ratio:330/144}
+body.pagina-inicial .filiacao .filiacao-balao figcaption{display:none}
+body.pagina-inicial .filiacao .filiacao-conteudo{order:2;display:flex;flex-direction:column;align-items:center}
+body.pagina-inicial .filiacao .eyebrow{justify-content:center}
+body.pagina-inicial .filiacao .filiacao-conteudo h2{margin:18px 0 14px}
+body.pagina-inicial .filiacao .filiacao-conteudo p{margin-inline:auto}
+body.pagina-inicial .filiacao .filiacao-conteudo .btn{margin-top:30px;align-self:center}
+
+@media(max-width:860px){
+ /* respiro geral enxuto */
+ body.pagina-inicial section{padding:54px 0}
+ body.pagina-inicial .cabeca{margin-bottom:28px;gap:12px}
+ body.pagina-inicial .cabeca-num{padding:5px 13px;font-size:.95rem}
+ body.pagina-inicial .cabeca h2{font-size:1.92rem}
+ body.pagina-inicial .cabeca p{margin-top:8px;font-size:.96rem;line-height:1.55}
+ body.pagina-inicial .cabeca-link{font-size:.94rem}
+ body.pagina-inicial .marquee{padding:17px 0}
+ body.pagina-inicial .cidade{font-size:1.12rem;padding:0 20px}
+
+ /* mapa: título -> mapa protagonista -> texto -> chips, conjunto coeso */
+ body.pagina-inicial .mapa-secao{padding:50px 0 46px}
+ body.pagina-inicial .mapa-cabeca{margin-bottom:16px}
+ body.pagina-inicial .mapa-cabeca .filete{margin-bottom:15px}
+ body.pagina-inicial .mapa-cabeca h2{font-size:1.72rem;letter-spacing:.05em}
+ body.pagina-inicial .mapa-cidade-nome{margin-top:15px;font-size:1.02rem;letter-spacing:.24em}
+ body.pagina-inicial .mapa-grade{display:flex;flex-direction:column;gap:18px}
+ body.pagina-inicial .mapa-palco{order:1;height:430px;min-height:0;width:100%;
+  border:1px solid rgba(127,212,245,.16);border-radius:26px;
+  background:radial-gradient(420px 300px at 50% 42%,rgba(0,152,216,.17),transparent 68%),rgba(255,255,255,.025)}
+ body.pagina-inicial .mapa-texto{order:2;min-height:0;text-align:center}
+ body.pagina-inicial .mapa-texto p{font-size:.98rem;line-height:1.62;margin:0 auto 13px;max-width:52ch}
+ body.pagina-inicial .mapa-acao{font-size:.79rem}
+ body.pagina-inicial .mapa-cidades{justify-content:center;gap:7px;margin-top:19px}
+ body.pagina-inicial .mapa-cidades button{min-height:42px;padding:8px 14px;font-size:.82rem}
+ body.pagina-inicial .mapa-nota{margin-top:15px;font-size:.79rem}
+
+ /* valores: grade 2 colunas, terceiro card largo — conjunto numa tela */
+ body.pagina-inicial .valores-grid{grid-template-columns:1fr 1fr;gap:12px}
+ body.pagina-inicial .valor{padding:19px 17px 17px;border-radius:20px}
+ body.pagina-inicial .valor-topo{margin-bottom:14px}
+ body.pagina-inicial .valor-icone{width:43px;height:43px;border-radius:14px}
+ body.pagina-inicial .valor-icone svg{width:21px;height:21px}
+ body.pagina-inicial .valor-num{font-size:.92rem}
+ body.pagina-inicial .valor h3{font-size:1.09rem;line-height:1.2;margin-bottom:6px}
+ body.pagina-inicial .valor>p{font-size:.87rem;line-height:1.52;margin-bottom:14px}
+ body.pagina-inicial .mini{padding:12px 13px;border-radius:14px}
+ body.pagina-inicial .mini-titulo{font-size:.58rem;letter-spacing:.17em;margin-bottom:8px}
+ body.pagina-inicial .conta-linha{font-size:.73rem;padding:5px 0;gap:3px 8px}
+ body.pagina-inicial .chips{gap:6px}
+ body.pagina-inicial .chip{font-size:.69rem;padding:5px 10px;gap:6px}
+ body.pagina-inicial .voz{gap:7px}
+ body.pagina-inicial .bolha{font-size:.76rem;padding:8px 11px;border-radius:13px 13px 13px 4px}
+ body.pagina-inicial .bolha.eu{border-radius:13px 13px 4px 13px}
+ body.pagina-inicial .valor:nth-child(3){grid-column:1/-1;display:grid;
+  grid-template-columns:1.02fr .98fr;column-gap:18px;
+  grid-template-areas:"topo topo" "titulo mini" "texto mini"}
+ body.pagina-inicial .valor:nth-child(3) .valor-topo{grid-area:topo}
+ body.pagina-inicial .valor:nth-child(3) h3{grid-area:titulo}
+ body.pagina-inicial .valor:nth-child(3)>p{grid-area:texto;margin-bottom:0}
+ body.pagina-inicial .valor:nth-child(3) .mini{grid-area:mini;margin-top:0;align-self:stretch;
+  display:flex;flex-direction:column;justify-content:center}
+
+ /* projetos da home: linhas compactas */
+ body.pagina-inicial .projetos-grid{grid-template-columns:1fr;gap:12px}
+ body.pagina-inicial .projeto{padding:22px 21px 19px;border-radius:20px}
+ body.pagina-inicial .projeto-topo{margin-bottom:13px}
+ body.pagina-inicial .projeto-idx{font-size:1.45rem}
+ body.pagina-inicial .projeto h3{font-size:1.13rem;line-height:1.22;margin-bottom:7px}
+ body.pagina-inicial .projeto p{font-size:.9rem;line-height:1.55;flex:none;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ body.pagina-inicial .projeto-rota{margin:13px 0 0;height:32px;width:100%}
+ body.pagina-inicial .projeto-meta{margin-top:13px;padding-top:13px;font-size:.79rem}
+ body.pagina-inicial .projeto-seta{width:36px;height:36px;flex:none}
+
+ /* notícias da home: destaque + grade 2×2 compacta */
+ body.pagina-inicial .noticias-grid{grid-template-columns:1fr 1fr;gap:12px}
+ body.pagina-inicial .noticia{border-radius:20px}
+ body.pagina-inicial .noticia.destaque{grid-column:1/-1}
+ body.pagina-inicial .noticia .capa{aspect-ratio:16/10}
+ body.pagina-inicial .noticia.destaque .capa{aspect-ratio:16/8.4;min-height:0;flex:none}
+ body.pagina-inicial .capa-cat{left:12px;top:12px;padding:5px 10px;font-size:.57rem;letter-spacing:.18em}
+ body.pagina-inicial .capa-palavra{left:14px;bottom:10px;font-size:1.35rem}
+ body.pagina-inicial .noticia-corpo{padding:14px 15px 16px}
+ body.pagina-inicial .noticia-data{font-size:.63rem;letter-spacing:.15em;margin-bottom:6px}
+ body.pagina-inicial .noticia h3{font-size:.96rem;line-height:1.3;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ body.pagina-inicial .noticia.destaque h3{font-size:1.24rem;line-height:1.24}
+ body.pagina-inicial .noticia-leia{padding-top:10px;font-size:.82rem}
+
+ /* fundação / ideia / filiação compactos */
+ body.pagina-inicial .fundacao-cartao{padding:34px 23px;gap:24px;border-radius:26px}
+ body.pagina-inicial .fundacao h2{font-size:1.92rem;margin:14px 0 11px}
+ body.pagina-inicial .fundacao p{font-size:.97rem;line-height:1.58}
+ body.pagina-inicial .fundacao .btn{margin-top:22px;padding:14px 24px}
+ body.pagina-inicial .cursos{padding:16px;border-radius:18px}
+ body.pagina-inicial .cursos-titulo{margin-bottom:11px}
+ body.pagina-inicial .curso{padding:11px 13px;margin-bottom:8px;border-radius:13px;gap:11px}
+ body.pagina-inicial .curso-icone{width:37px;height:37px;border-radius:11px}
+ body.pagina-inicial .curso b{font-size:.89rem}
+ body.pagina-inicial .curso span{font-size:.77rem}
+ body.pagina-inicial .cta-ideia h2{font-size:2.12rem;margin:16px auto 12px}
+ body.pagina-inicial .cta-ideia p{font-size:.97rem;line-height:1.58}
+ body.pagina-inicial .campo-ideia{margin-top:27px}
+ body.pagina-inicial .filiacao .filiacao-cartao{padding:40px 24px 42px;border-radius:26px}
+ body.pagina-inicial .filiacao .filiacao-balao{margin-bottom:24px}
+ body.pagina-inicial .filiacao .logo-grande{width:min(224px,64vw)}
+ body.pagina-inicial .filiacao .filiacao-conteudo h2{font-size:2.18rem;margin:15px 0 12px}
+ body.pagina-inicial .filiacao .filiacao-conteudo p{font-size:.98rem;line-height:1.6}
+ body.pagina-inicial .filiacao .filiacao-conteudo .btn{margin-top:26px;padding:16px 30px}
+}
+
+@media(max-width:760px){
+ /* nav mobile polida: alturas iguais e alinhamento óptico */
+ .nav{padding:8px 8px 0}
+ .nav.rolou,.nav.capsula{padding:8px 8px 0}
+ .nav .nav-inner{gap:8px;padding:6px 6px 6px 15px;min-height:58px}
+ .nav .logo-marca{width:120px;height:33px;transform:translateY(1px)}
+ .nav.rolou .logo-marca,.nav.capsula .logo-marca{width:116px;height:32px;transform:translateY(1px)}
+ .btn-nav-mobile{min-height:44px;padding:0 17px;font-size:.89rem;justify-content:center}
+ .hamburguer{width:44px;height:44px}
+
+ /* páginas internas densificadas */
+ .pagina-topo{padding:126px 0 46px}
+ .pagina-topo h1{font-size:2.18rem;margin:12px 0 11px}
+ .pagina-topo .sub{font-size:1rem;line-height:1.58}
+ .migalhas{margin-bottom:17px;font-size:.85rem}
+ main section{padding:48px 0}
+ .filtros{gap:8px;margin-bottom:25px}
+ .filtro{min-height:42px;padding:8px 16px;font-size:.87rem}
+ .grade{grid-template-columns:1fr 1fr;gap:12px}
+ .card{border-radius:20px}
+ .card .capa{aspect-ratio:16/10;padding:13px}
+ .card .capa-cat{padding:5px 9px;font-size:.55rem;letter-spacing:.17em}
+ .card .capa-palavra{font-size:1.22rem;margin-top:8px}
+ .card-corpo{padding:14px 15px 16px;gap:6px}
+ .card-data{font-size:.63rem;letter-spacing:.14em}
+ .card h2,.card h3{font-size:.96rem;line-height:1.3;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .card p{font-size:.85rem;line-height:1.52;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .card .ler{padding-top:8px;font-size:.83rem}
+ .card .meta{font-size:.78rem;gap:5px 12px}
+ .faixa{padding:36px 24px;border-radius:26px}
+ .faixa h2{font-size:1.72rem;margin-bottom:10px}
+ .faixa p{font-size:.97rem;line-height:1.58;margin-bottom:22px}
+ .form-cartao{padding:28px 20px;border-radius:24px}
+ .form-grade{gap:16px}
+ .campo input,.campo select,.campo textarea{padding:13px 15px}
+ .artigo-capa{margin:-30px auto 32px}
+ .prosa{font-size:1.02rem;line-height:1.68}
+ .compartilhar{margin:32px 0;padding:18px}
+ .relacionadas h2{margin-bottom:24px}
+ .impacto{gap:10px}
+ .impacto li{padding:15px 16px 15px 42px}
+ .vazio{padding:36px 22px}
+
+ /* rodapé enxuto */
+ footer{padding:52px 0 0}
+ footer .rodape-grade{gap:28px 24px;padding-bottom:36px}
+ footer .rodape-marca p,footer .rodape-sobre{margin-top:12px;font-size:.93rem;line-height:1.58}
+ footer .rodape-slogan{margin-top:14px}
+ footer .rodape-col h4,footer h3{margin:2px 0 12px}
+ footer .rodape-col a,footer .rodape-col span{padding:4px 0}
+ footer .rodape-gigante{font-size:clamp(3.4rem,15.5vw,5.2rem)}
+ footer .rodape-base{padding:20px 0 24px}
+}
+
+@media(max-width:400px){
+ body.pagina-inicial .mapa-palco{height:398px}
+ body.pagina-inicial .valor{padding:17px 15px 15px}
+ body.pagina-inicial .valor>p{font-size:.84rem}
+ body.pagina-inicial .cabeca h2{font-size:1.78rem}
+ .nav .logo-marca{width:112px;height:31px}
+ .nav.rolou .logo-marca,.nav.capsula .logo-marca{width:108px;height:30px}
+ .btn-nav-mobile{padding:0 14px;font-size:.86rem}
+}
+@media(max-width:860px){
+ body.pagina-inicial .mini-titulo{font-size:.55rem;letter-spacing:.1em;white-space:nowrap}
+ body.pagina-inicial .conta-linha{grid-template-columns:1fr}
+ body.pagina-inicial .conta-linha>span{display:none}
+ body.pagina-inicial .chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ body.pagina-inicial .chip{justify-content:center;text-align:center;font-size:.64rem;line-height:1.25;padding:7px 6px;border-radius:12px}
+ body.pagina-inicial .chip i{display:none}
+ body.pagina-inicial .noticia-data{white-space:nowrap;font-size:.58rem;letter-spacing:.1em}
+ body.pagina-inicial .curso .gratis{display:none}
+}
+@media(max-width:760px){
+ .card-data{white-space:nowrap;font-size:.58rem;letter-spacing:.1em}
+}
+@media(max-width:760px){
+ .eyebrow{font-size:.66rem;letter-spacing:.24em}
+ body.pagina-inicial .eyebrow{font-size:.66rem;letter-spacing:.24em}
+}
+@media(max-width:860px){
+ body.pagina-inicial .mini-titulo{font-size:.52rem;letter-spacing:.05em}
+ body.pagina-inicial .mini-titulo i{flex:none;margin-left:6px}
+}
+@media(max-width:760px){
+ footer .rodape-gigante{margin-bottom:0;line-height:.95}
+}
+@media(max-width:860px){
+ body.pagina-inicial .noticia.destaque{grid-row:auto}
+ body.pagina-inicial .mini-titulo i{display:none}
+}
