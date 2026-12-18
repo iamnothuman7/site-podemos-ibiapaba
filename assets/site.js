@@ -13,16 +13,22 @@
     // desfoque progressivo nas bordas: entra ao rolar, some no fim
     var faixa = function (v) { return Math.max(0, Math.min(1, v)); };
     document.body.style.setProperty("--foco-topo", faixa(y / 220).toFixed(3));
-    document.body.style.setProperty("--foco-base",
-      (faixa((y - 80) / 220) * faixa((max - y) / 180)).toFixed(3));
   }
   // indicador da página atual
   var caminho = window.location.pathname;
-  document.querySelectorAll(".nav-links a, .menu-mobile a").forEach(function (a) {
+  var linksNav = Array.prototype.slice.call(
+    document.querySelectorAll(".nav-links a, .menu-mobile a"));
+  var melhor = "";
+  linksNav.forEach(function (a) {
     var href = a.getAttribute("href");
     if (!href || href.charAt(0) !== "/") return;
-    var ativo = href === "/" ? caminho === "/" : caminho.indexOf(href) === 0;
-    if (ativo) { a.classList.add("ativo"); a.setAttribute("aria-current", "page"); }
+    var casa = href === "/" ? caminho === "/" : caminho.indexOf(href) === 0;
+    if (casa && href.length > melhor.length) melhor = href;
+  });
+  linksNav.forEach(function (a) {
+    if (melhor && a.getAttribute("href") === melhor) {
+      a.classList.add("ativo"); a.setAttribute("aria-current", "page");
+    }
   });
   window.addEventListener("scroll", aoRolar, { passive: true });
   aoRolar();
@@ -49,7 +55,7 @@
 
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); } });
-  }, { threshold: 0.12 }) : null;
+  }, { threshold: 0.02, rootMargin: "0px 0px 12% 0px" }) : null;
   document.querySelectorAll(".reveal").forEach(function (el) {
     if (io) io.observe(el); else el.classList.add("visivel");
   });

@@ -5,7 +5,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fundo);color:var(--marinho);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
 .container{width:min(1240px,92%);margin:0 auto}
@@ -612,3 +612,7 @@ body.pagina-inicial .filiacao .filiacao-conteudo .btn{margin-top:30px;align-self
  body.pagina-inicial .noticia.destaque{grid-row:auto}
  body.pagina-inicial .mini-titulo i{display:none}
 }
+
+/* skip-link acessibilidade (auditoria 2026-12-18) */
+.pular-conteudo{position:fixed;left:16px;top:-80px;z-index:300;background:var(--marinho,#182838);color:#fff;font-weight:700;padding:12px 20px;border-radius:999px;transition:top .25s}
+.pular-conteudo:focus{top:16px}

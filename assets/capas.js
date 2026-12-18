@@ -5,7 +5,7 @@
 // para o site novo nao depender do dominio antigo. O placeholder repetido em
 // 3 noticias entra uma unica vez (noticia-placeholder).
 // Uso: <img data-capa="chave" alt="..."> — este script aplica o src.
-// og:image continua apontando p/ a URL absoluta antiga (scrapers sociais
+// og:image aponta para /assets/og-compartilhar.jpg (1200x630).
 // precisam de URL; data URI nao serve) ate existir hospedagem propria das capas.
 (function () {
   "use strict";

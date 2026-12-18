@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://podemosibiapaba.duckdns.org/sitemap.xml

@@ -51,6 +51,9 @@ function fallback(){
 }
 function iniciar(){
   if(!window.THREE){fallback();iniciarCiclo();return}
+  try{var teste=document.createElement("canvas");
+    if(!(teste.getContext("webgl2")||teste.getContext("webgl"))){fallback();iniciarCiclo();return}
+  }catch(e){fallback();iniciarCiclo();return}
   var renderer;
   try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){fallback();iniciarCiclo();return}
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
