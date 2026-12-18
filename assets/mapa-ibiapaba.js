@@ -8,21 +8,62 @@ var lista=document.getElementById("mapaCidades"),nomeEl=document.getElementById(
     descEl=document.getElementById("mapaDescricao"),troca=document.getElementById("mapaTroca");
 var reduzido=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var atual=-1,pecas=[],ciclo=null,pausaAte=0,visivel=false;
+var trocaTimer=null,hoverTimer=null,hoverPendente=-1,precisaRender=true;
 var botoes=CIDADES.map(function(c,i){
   var li=document.createElement("li"),b=document.createElement("button");
   b.type="button";b.textContent=c.nome;b.setAttribute("aria-pressed","false");
-  ["click","mouseenter","focus"].forEach(function(ev){b.addEventListener(ev,function(){selecionar(i);pausar()})});
+  b.addEventListener("click",function(){cancelarHover();selecionar(i);pausar()});
+  b.addEventListener("focus",function(){cancelarHover();selecionar(i);pausar()});
+  b.addEventListener("mouseenter",function(){selecionarHover(i)});
+  b.addEventListener("mouseleave",cancelarHover);
   li.appendChild(b);lista.appendChild(li);return b;
 });
+/* Reserva, só no desktop, a altura da descrição mais longa na largura
+   atual. Sem isso, descrições de 3/4/5 linhas empurravam chips, nota,
+   palco e até a seção inteira (até 61px medidos) a cada hover. */
+function reservarTexto(){
+  if(window.innerWidth<=960){descEl.style.minHeight="";return}
+  var largura=descEl.clientWidth;if(!largura)return;
+  var clone=descEl.cloneNode(false);
+  clone.removeAttribute("id");
+  clone.setAttribute("aria-hidden","true");
+  clone.style.cssText="position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;margin:0;min-height:0;width:"+largura+"px";
+  troca.appendChild(clone);
+  var maior=0;
+  CIDADES.forEach(function(c){clone.textContent=c.desc;maior=Math.max(maior,clone.offsetHeight)});
+  clone.remove();
+  if(maior)descEl.style.minHeight=maior+"px";
+}
+var reservaTimer=null;
+window.addEventListener("resize",function(){
+  clearTimeout(reservaTimer);reservaTimer=setTimeout(reservarTexto,120);
+});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reservarTexto);
+function cancelarHover(){
+  clearTimeout(hoverTimer);hoverTimer=null;hoverPendente=-1;
+}
+/* Hover só confirma após uma permanência curtíssima: atravessar
+   fronteiras entre peças não dispara uma cascata de seleções/textos. */
+function selecionarHover(i){
+  if(i===atual||i===hoverPendente){if(i===atual)cancelarHover();return}
+  cancelarHover();hoverPendente=i;
+  hoverTimer=setTimeout(function(){
+    hoverTimer=null;hoverPendente=-1;selecionar(i);pausar();
+  },55);
+}
 function selecionar(i){
-  if(i===atual)return; atual=i;
+  if(i===atual)return; atual=i;precisaRender=true;
+  clearTimeout(trocaTimer);
   botoes.forEach(function(b,j){b.classList.toggle("ativo",j===i);b.setAttribute("aria-pressed",j===i?"true":"false")});
   troca.classList.add("saindo");
-  setTimeout(function(){nomeEl.textContent=CIDADES[i].nome;descEl.textContent=CIDADES[i].desc;troca.classList.remove("saindo")},reduzido?0:240);
+  trocaTimer=setTimeout(function(){
+    trocaTimer=null;nomeEl.textContent=CIDADES[i].nome;
+    descEl.textContent=CIDADES[i].desc;troca.classList.remove("saindo");
+  },reduzido?0:240);
   pecas.forEach(function(p,j){
     p.alvoZ=j===i?0.34:0;
     if(p.topo){p.topo.color.set(j===i?0x22b8e6:CIDADES[j].cor);p.topo.emissive.set(j===i?0x075a70:0x000000);
-      p.lado.color.set(j===i?0x0b7ea6:new THREE.Color(CIDADES[j].cor).multiplyScalar(0.52).getHex())}
+      p.lado.color.setHex(j===i?0x0b7ea6:p.ladoBase)}
     if(p.el)p.el.setAttribute("fill",j===i?"#22b8e6":"#"+CIDADES[j].cor.toString(16).padStart(6,"0"));
   });
 }
@@ -44,10 +85,11 @@ function fallback(){
   }).join("");
   fb.innerHTML='<svg viewBox="-8 -8 '+((maxX-minX)*100+16)+' '+((maxY-minY)*100+16)+'" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+polys+'</svg>';
   pecas=CIDADES.map(function(c,i){var el=fb.querySelector('[data-peca="'+i+'"]');
-    el.addEventListener("pointerenter",function(){selecionar(i);pausar()});
-    el.addEventListener("click",function(){selecionar(i);pausar()});
+    el.addEventListener("pointerenter",function(){selecionarHover(i)});
+    el.addEventListener("pointerleave",cancelarHover);
+    el.addEventListener("click",function(){cancelarHover();selecionar(i);pausar()});
     return{alvoZ:0,el:el}});
-  selecionar(0);
+  reservarTexto();selecionar(0);
 }
 function iniciar(){
   if(!window.THREE){fallback();iniciarCiclo();return}
@@ -78,20 +120,42 @@ function iniciar(){
     var topo=new THREE.MeshStandardMaterial({color:c.cor,roughness:.5,metalness:.05});
     var lado=new THREE.MeshStandardMaterial({color:new THREE.Color(c.cor).multiplyScalar(.52),roughness:.68,metalness:.04});
     var mesh=new THREE.Mesh(geo,[topo,lado]);mesh.userData.indice=i;grupo.add(mesh);
-    return{mesh:mesh,topo:topo,lado:lado,alvoZ:0};
+    return{mesh:mesh,topo:topo,lado:lado,
+      ladoBase:new THREE.Color(c.cor).multiplyScalar(.52).getHex(),alvoZ:0};
   });
   var caixa=new THREE.Box3().setFromObject(grupo),centro=caixa.getCenter(new THREE.Vector3()),tam=caixa.getSize(new THREE.Vector3());
-  selecionar(0);
+  reservarTexto();selecionar(0);
   var ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
-  function apontar(e){
+  var meshes=pecas.map(function(p){return p.mesh});
+  function apontar(x,y,imediato){
     var r=renderer.domElement.getBoundingClientRect();
-    mouse.x=((e.clientX-r.left)/r.width)*2-1;mouse.y=-((e.clientY-r.top)/r.height)*2+1;
+    mouse.x=((x-r.left)/r.width)*2-1;mouse.y=-((y-r.top)/r.height)*2+1;
     ray.setFromCamera(mouse,camera);
-    var hits=ray.intersectObjects(pecas.map(function(p){return p.mesh}));
-    if(hits.length){selecionar(hits[0].object.userData.indice);pausar()}
+    var hits=ray.intersectObjects(meshes,false);
+    if(hits.length){
+      var i=hits[0].object.userData.indice;
+      if(imediato){cancelarHover();selecionar(i);pausar()}
+      else selecionarHover(i);
+    }else cancelarHover();
   }
-  renderer.domElement.addEventListener("pointermove",function(e){if(e.pointerType==="mouse")apontar(e)});
-  renderer.domElement.addEventListener("pointerdown",apontar);
+  /* Raycast no máximo uma vez por frame, com a última posição do mouse:
+     pointermove pode disparar centenas de vezes por segundo. */
+  var apontarRaf=0,apontarX=0,apontarY=0;
+  renderer.domElement.addEventListener("pointermove",function(e){
+    if(e.pointerType!=="mouse")return;
+    apontarX=e.clientX;apontarY=e.clientY;
+    if(apontarRaf)return;
+    apontarRaf=requestAnimationFrame(function(){
+      apontarRaf=0;apontar(apontarX,apontarY,false);
+    });
+  });
+  renderer.domElement.addEventListener("pointerleave",function(){
+    if(apontarRaf)cancelAnimationFrame(apontarRaf);
+    apontarRaf=0;cancelarHover();
+  });
+  renderer.domElement.addEventListener("pointerdown",function(e){
+    apontar(e.clientX,e.clientY,true);
+  });
   /* vértices reais de todas as peças, na base (z=0) e no topo já com a
      peça selecionada levantada (extrusão .34 + lift .34 + bevel ≈ .72):
      o enquadramento projeta todos eles e garante margem em todos os
@@ -101,8 +165,11 @@ function iniciar(){
     vertices.push(new THREE.Vector3(p[0],p[1],0));
     vertices.push(new THREE.Vector3(p[0],p[1],.72));
   })});
+  var ultimoW=0,ultimoH=0;
   function dimensionar(){
     var w=palco.clientWidth,h=palco.clientHeight;if(!w||!h)return;
+    if(w===ultimoW&&h===ultimoH)return; /* RO + resize não redimensionam à toa */
+    ultimoW=w;ultimoH=h;precisaRender=true;
     renderer.setSize(w,h);camera.aspect=w/h;
     var vFov=THREE.MathUtils.degToRad(camera.fov);
     var distY=(tam.y*.62)/(2*Math.tan(vFov/2));
@@ -139,11 +206,26 @@ function iniciar(){
   if("ResizeObserver" in window)new ResizeObserver(dimensionar).observe(palco);
   window.addEventListener("resize",dimensionar);
   iniciarCiclo();
-  (function animar(){
+  var ultimoFrame=0;
+  (function animar(agora){
     requestAnimationFrame(animar);
-    if(!visivel)return;
-    pecas.forEach(function(p){p.mesh.position.z+=(p.alvoZ-p.mesh.position.z)*(reduzido?1:.085)});
-    renderer.render(cena,camera);
+    if(!visivel){ultimoFrame=agora;return}
+    /* Lift baseado em tempo, não em frames: mesmo assentamento em
+       60Hz, 120Hz ou num aparelho momentaneamente lento. */
+    var dt=Math.min(.05,Math.max(0,(agora-ultimoFrame)/1000||0));
+    ultimoFrame=agora;
+    var fator=reduzido?1:1-Math.exp(-dt*7.5);
+    var movendo=false;
+    pecas.forEach(function(p){
+      var delta=p.alvoZ-p.mesh.position.z;
+      if(Math.abs(delta)>.0004){
+        p.mesh.position.z+=delta*fator;movendo=true;
+      }else if(p.mesh.position.z!==p.alvoZ)p.mesh.position.z=p.alvoZ;
+    });
+    /* Sem redesenhar WebGL parado: menos disputa com blur/nav/rolagem. */
+    if(precisaRender||movendo){
+      renderer.render(cena,camera);precisaRender=false;
+    }
   })();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(iniciar,40)});

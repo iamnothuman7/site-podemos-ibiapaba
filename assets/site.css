@@ -638,3 +638,16 @@ footer .rodape-base .credito-dev a:hover{color:#8fe6ae;border-color:rgba(143,230
  footer .rodape-grade{padding-bottom:40px}
  footer .rodape-base{padding:22px 0 26px;gap:7px}
 }
+
+/* ===== mapa sem tremida no hover (pedido 2026-12-18) =====
+   A descrição muda de 3 para 5 linhas conforme o município. No desktop
+   a altura dela é reservada (CSS abaixo + medição no mapa-ibiapaba.js),
+   então chips, nota, palco, seção e página não deslocam ao selecionar.
+   Nome e chips também têm altura estável; só opacity/transform animam. */
+@media(min-width:961px){
+ body.pagina-inicial .mapa-cidade-nome{min-height:2.56rem;white-space:nowrap}
+ body.pagina-inicial .mapa-texto p{min-height:calc(1.75em*5)}
+ body.pagina-inicial .mapa-cidades button{height:2.64rem;
+  transition:background-color .25s,color .25s,border-color .25s,box-shadow .25s}
+ body.pagina-inicial .mapa-palco{contain:layout paint}
+}
