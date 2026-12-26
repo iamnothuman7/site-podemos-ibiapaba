@@ -139,7 +139,7 @@
       }
       var botao = formIdeia.querySelector("button[type=submit]");
       var rotulo = botao ? botao.textContent : "";
-      if (botao) { botao.disabled = true; botao.textContent = "Enviando…"; }
+      if (botao) { botao.disabled = true; botao.textContent = "Enviando…"; botao.classList.add("btn-enviando"); }
       var dados = new FormData(formIdeia);
       ["arquivo_pdf", "foto"].forEach(function (nome) {
         var f = dados.get(nome);
@@ -149,6 +149,7 @@
         .then(function (resp) {
           if (resp.ok) {
             formIdeia.reset();
+            if (botao) botao.classList.add("btn-confirmado");
             mostrar("Ideia enviada com sucesso! Nossa equipe entrará em contato para mais detalhes. Obrigado por participar.");
           } else {
             mostrar("Não conseguimos enviar agora (o sistema respondeu " + resp.status + "). Sua ideia ainda NÃO foi enviada — seus dados continuam preenchidos aqui. Tente novamente em breve ou fale com a equipe do Podemos Ibiapaba.");
@@ -158,7 +159,7 @@
           mostrar("Não conseguimos enviar agora: o envio online ainda está sendo conectado ao novo site. Sua ideia ainda NÃO foi enviada — seus dados continuam preenchidos aqui. Tente novamente em breve ou fale com a equipe do Podemos Ibiapaba.");
         })
         .then(function () {
-          if (botao) { botao.disabled = false; botao.textContent = rotulo; }
+          if (botao) { botao.disabled = false; botao.textContent = rotulo; botao.classList.remove("btn-enviando"); }
         });
     });
   }
