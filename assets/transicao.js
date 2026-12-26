@@ -101,4 +101,11 @@
     setTimeout(function () { window.location.href = url.href; }, 150);
     setTimeout(esconder, 2500); // se a navegação falhar, não fica preso
   });
+
+  // offline básico: página "sem conexão" quando a navegação falha
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
 })();

@@ -164,4 +164,11 @@
     });
   }
 
+  // offline básico: página "sem conexão" quando a navegação falha
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
+
 })();
