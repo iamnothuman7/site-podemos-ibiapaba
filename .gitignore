@@ -1,2 +1,12 @@
 screenshots/
+moldura-story/
 assets/*.jpg
+!assets/og-compartilhar.jpg
+.env
+.env.*
+*.pem
+*.key
+*.sql
+*.bak
+*backup*
+.DS_Store

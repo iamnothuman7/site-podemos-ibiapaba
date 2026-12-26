@@ -82,15 +82,11 @@
     });
   });
 
-  // máscaras CPF e telefone
+  // máscara de telefone
   function mascara(el, fn) {
     if (!el) return;
     el.addEventListener("input", function () { el.value = fn(el.value); });
   }
-  mascara(document.querySelector("[data-mascara-cpf]"), function (v) {
-    v = v.replace(/\D/g, "").slice(0, 11);
-    return v.replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
-  });
   document.querySelectorAll("[data-mascara-fone]").forEach(function (el) {
     mascara(el, function (v) {
       v = v.replace(/\D/g, "").slice(0, 11);
@@ -117,12 +113,26 @@
         aviso.focus && aviso.focus();
       }
       if (!formIdeia.checkValidity()) { formIdeia.reportValidity(); return; }
-      var limites = [["arquivo_pdf", 10], ["foto", 5]];
-      for (var i = 0; i < limites.length; i++) {
-        var campo = formIdeia.elements[limites[i][0]];
-        if (campo && campo.files && campo.files[0] && campo.files[0].size > limites[i][1] * 1024 * 1024) {
-          mostrar("O arquivo em “" + (limites[i][0] === "arquivo_pdf" ? "Projeto em PDF" : "Anexar Foto") +
-            "” passa do limite de " + limites[i][1] + "MB. Sua ideia ainda não foi enviada — troque o arquivo e tente de novo.");
+      // tipo + tamanho dos anexos (validação no navegador é só a primeira
+      // barreira; o servidor precisa validar de novo — em especial recusar
+      // SVG/HTML disfarçado de imagem, que viraria XSS se fosse servido)
+      var anexos = [
+        ["arquivo_pdf", 10, "Projeto em PDF", ["application/pdf"], /\.(pdf)$/i, "um arquivo PDF"],
+        ["foto", 5, "Anexar Foto", ["image/jpeg", "image/png", "image/webp"], /\.(jpe?g|png|webp)$/i, "uma imagem JPG, PNG ou WebP"]
+      ];
+      for (var i = 0; i < anexos.length; i++) {
+        var campo = formIdeia.elements[anexos[i][0]];
+        var arquivo = campo && campo.files && campo.files[0];
+        if (!arquivo) continue;
+        if ((arquivo.type && anexos[i][3].indexOf(arquivo.type) === -1) || !anexos[i][4].test(arquivo.name)) {
+          mostrar("O arquivo em “" + anexos[i][2] + "” precisa ser " + anexos[i][5] +
+            ". Sua ideia ainda não foi enviada — troque o arquivo e tente de novo.");
+          campo.focus();
+          return;
+        }
+        if (arquivo.size > anexos[i][1] * 1024 * 1024) {
+          mostrar("O arquivo em “" + anexos[i][2] +
+            "” passa do limite de " + anexos[i][1] + "MB. Sua ideia ainda não foi enviada — troque o arquivo e tente de novo.");
           campo.focus();
           return;
         }
@@ -153,25 +163,4 @@
     });
   }
 
-  // filiação em 2 etapas
-  var formFil = document.getElementById("formFiliacao");
-  if (formFil) {
-    var etapa1 = document.getElementById("etapa1"), etapa2 = document.getElementById("etapa2");
-    var rotulo = document.getElementById("etapaRotulo"), barra = document.getElementById("etapaBarra");
-    function mostrar(n) {
-      etapa1.hidden = n !== 1; etapa2.hidden = n !== 2;
-      rotulo.textContent = n === 1 ? "Etapa 1 de 2 — Dados Pessoais" : "Etapa 2 de 2 — Dados Eleitorais";
-      barra.style.width = n === 1 ? "50%" : "100%";
-      var primeiro = (n === 1 ? etapa1 : etapa2).querySelector("input,select,textarea");
-      if (primeiro) primeiro.focus({ preventScroll: true });
-      formFil.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    document.getElementById("btnProxima").addEventListener("click", function () {
-      var ok = true;
-      etapa1.querySelectorAll("[required]").forEach(function (c) { if (!c.checkValidity()) ok = false; });
-      if (!ok) { formFil.reportValidity(); return; }
-      mostrar(2);
-    });
-    document.getElementById("btnVoltar").addEventListener("click", function () { mostrar(1); });
-  }
 })();

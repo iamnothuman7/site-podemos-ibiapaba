@@ -28,7 +28,7 @@ screenshots/      prévias de revisão (gitignored, não vão para o site)
 
 Automático, no mesmo estilo do Prevoga: push na branch `main` deste
 repositório (`github.com/iamnothuman7/site-podemos-ibiapaba`) e o
-servidor (187.77.60.248) puxa sozinho via cron, servindo a raiz do
+servidor puxa sozinho via cron, servindo a raiz do
 repositório no domínio `podemosibiapaba.duckdns.org`.
 
 Para editar: altere `index.html`, confira localmente abrindo o arquivo
